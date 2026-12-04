@@ -197,6 +197,9 @@
     });
   }
 
+  // Vertical skills marquee: duplicate each column for a seamless loop
+  $$('.vmq__track').forEach(t => { t.innerHTML += t.innerHTML; });
+
   /* ---------------- Small things that never need GSAP ---------------- */
   const year = $('[data-year]'); if (year) year.textContent = new Date().getFullYear();
   const clock = $('[data-clock]');
