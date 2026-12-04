@@ -1,342 +1,239 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Miftahul Islam Tashfin - Resume</title>
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
+<meta charset="utf-8">
+<title>Miftahul Islam Tashfin - Resume</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  /* ---------- Colours: change these to restyle ---------- */
+  :root {
+    --ink: #1f2328;        /* headings */
+    --text: #3a3f45;       /* body */
+    --muted: #6b7280;      /* dates, sub-lines */
+    --line: #c9ced6;       /* section rules */
+    --accent: #2f6fd6;     /* blue accent */
+    --accent-soft: #cfe4fb;/* light blue block */
+    --footer: #2b2d31;     /* dark footer band */
+  }
+  @page { size: A4; margin: 0; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { background: #fff; }
+  body { font-family: "Inter", system-ui, sans-serif; color: var(--text); font-size: 8.3pt; line-height: 1.42;
+         -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  a { color: inherit; text-decoration: none; }
 
-        body {
-            /* Using a clean, formal serif font stack */
-            font-family: 'Times New Roman', Times, serif;
-            color: #000000;
-            background: #f3f4f6;
-            line-height: 1.4;
-            font-size: 11pt;
-        }
+  .page { position: relative; width: 210mm; height: 297mm; margin: 0 auto; background: #fff; overflow: hidden;
+          display: flex; flex-direction: column; }
 
-        .resume-container {
-            max-width: 210mm;
-            min-height: 297mm;
-            margin: 2rem auto;
-            background: #ffffff;
-            padding: 20mm 20mm;
-            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
-        }
+  /* ---------- Header ---------- */
+  .top-block { position: absolute; top: 0; left: 15mm; width: 52mm; height: 20mm; background: var(--accent-soft); }
+  header { position: relative; display: grid; grid-template-columns: 62mm 1fr; column-gap: 9mm;
+           padding: 11mm 14mm 0 14mm; align-items: center; }
+  .photo { width: 38mm; height: 38mm; border-radius: 50%; margin-left: 7mm;
+           background: url("assets/resume-photo.jpg") center 20%/cover no-repeat;
+           box-shadow: 0 0 0 1.2mm #fff, 0 0 0 1.5mm var(--line); }
+  h1 { font-family: "Poppins", sans-serif; font-weight: 300; font-size: 24pt; line-height: 1.1;
+       letter-spacing: .045em; color: var(--ink); text-transform: uppercase; }
+  h1 b { font-weight: 600; }
+  .title { font-family: "Poppins", sans-serif; font-weight: 500; font-size: 11pt; letter-spacing: .03em;
+           color: var(--accent); margin-top: 2mm; }
+  .open { display: inline-block; margin-top: 1.6mm; font-size: 7.8pt; color: var(--ink); background: var(--accent-soft); padding: .6mm 2.4mm; border-radius: 1mm; }
+  .contact { display: grid; grid-template-columns: auto auto; column-gap: 6mm; row-gap: 1.3mm;
+             margin-top: 2.8mm; font-size: 8pt; color: var(--text); justify-content: start; }
+  .contact span { display: flex; align-items: center; gap: 1.8mm; white-space: nowrap; }
+  .contact svg { width: 3.2mm; height: 3.2mm; fill: none; stroke: var(--ink); stroke-width: 1.8;
+                 stroke-linecap: round; stroke-linejoin: round; flex: none; }
 
-        /* Header */
-        header {
-            text-align: center;
-            margin-bottom: 16px;
-        }
+  /* ---------- Body columns ---------- */
+  .cols { display: grid; grid-template-columns: 62mm 1fr; column-gap: 9mm; padding: 5.5mm 14mm 0 14mm; flex: 1; }
+  section { margin-bottom: 4.2mm; }
+  h2 { font-family: "Poppins", sans-serif; font-size: 9.6pt; font-weight: 600; letter-spacing: .1em;
+       color: var(--ink); text-transform: uppercase; display: flex; align-items: center; gap: 3mm; margin-bottom: 2.2mm; }
+  h2::after { content: ""; flex: 1; height: 1px; background: var(--line); }
 
-        h1 {
-            font-size: 22pt;
-            font-weight: bold;
-            color: #003B73; /* Slightly darker blue */
-            text-transform: uppercase;
-            letter-spacing: 1px;
-            margin-bottom: 4px;
-        }
+  /* left column */
+  .summary { }
+  .edu { margin-bottom: 1.8mm; }
+  .edu b { display: block; font-family: "Poppins", sans-serif; font-weight: 600; font-size: 8.4pt; color: var(--ink); line-height: 1.3; }
+  .edu span { display: block; }
+  .edu .yr { color: var(--muted); font-size: 7.8pt; }
+  .skills p { margin-bottom: 1.2mm; }
+  .skills b { font-family: "Poppins", sans-serif; font-weight: 600; font-size: 7.9pt; color: var(--ink); }
+  ul.dots { list-style: none; }
+  ul.dots li { position: relative; padding-left: 3.4mm; margin-bottom: .8mm; }
+  ul.dots li::before { content: ""; position: absolute; left: .4mm; top: 1.75mm; width: 1.1mm; height: 1.1mm; border-radius: 50%; background: var(--ink); }
 
-        .contact-info {
-            font-size: 10.5pt;
-            color: #333333;
-        }
+  /* right column */
+  .cols > div:last-child section { margin-bottom: 6.5mm; }
+  .job { margin-bottom: 4.4mm; }
+  .job:last-child { margin-bottom: 0; }
+  .job-head { display: flex; justify-content: space-between; align-items: baseline; gap: 3mm; }
+  .job-head h3 { font-family: "Poppins", sans-serif; font-size: 9.4pt; font-weight: 600; color: var(--ink); }
+  .job-head .yr { font-family: "Poppins", sans-serif; font-size: 8pt; font-weight: 600; color: var(--ink); white-space: nowrap; letter-spacing: .03em; }
+  .org { font-size: 8pt; color: var(--muted); margin-top: .2mm; }
+  .stack { font-size: 7.7pt; color: var(--accent); margin-top: .2mm; }
+  ul.bul { margin-top: .9mm; padding-left: 3.6mm; }
+  ul.bul li { margin-bottom: .9mm; }
+  ul.bul li::marker { color: var(--ink); font-size: .9em; }
+  .link { color: var(--accent); font-weight: 600; }
+  .proj { margin-bottom: 3.6mm; }
+  .proj-head { display: flex; justify-content: space-between; align-items: baseline; gap: 3mm; }
+  .proj-head h3 { font-family: "Poppins", sans-serif; font-size: 9pt; font-weight: 600; color: var(--ink); }
+  .proj-head h3 small { font-family: "Inter", sans-serif; font-weight: 400; font-size: 8pt; color: var(--muted); }
+  .proj-head a { font-size: 7.6pt; color: var(--accent); font-weight: 600; white-space: nowrap; }
+  .proj p { margin-top: .5mm; }
+  .more { font-size: 7.9pt; color: var(--muted); }
+  .more b { color: var(--ink); font-weight: 600; }
 
-        .contact-info a {
-            color: #333333;
-            text-decoration: none;
-        }
+  /* ---------- Footer band ---------- */
+  footer { background: var(--footer); color: #e5e7eb; height: 11mm; padding: 0 14mm; display: flex;
+           align-items: center; justify-content: space-between; font-size: 7.9pt; letter-spacing: .04em; }
+  footer a { display: flex; align-items: center; gap: 1.8mm; }
+  footer svg { width: 3.2mm; height: 3.2mm; fill: none; stroke: #9cc3f5; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 
-        .contact-info a:hover {
-            text-decoration: underline;
-        }
-
-        /* Sections */
-        h2.section-title {
-            font-size: 12pt;
-            font-weight: bold;
-            color: #003B73;
-            text-transform: uppercase;
-            border-bottom: 1.5px solid #003B73;
-            margin-top: 18px;
-            margin-bottom: 10px;
-            padding-bottom: 2px;
-        }
-
-        .summary {
-            font-size: 11pt;
-            text-align: justify;
-            margin-bottom: 16px;
-        }
-
-        /* Items (Education, Experience, Projects) */
-        .item {
-            margin-bottom: 14px;
-        }
-
-        .item-row-1 {
-            display: flex;
-            justify-content: space-between;
-            font-weight: bold;
-            font-size: 11pt;
-        }
-
-        .item-row-2 {
-            display: flex;
-            justify-content: space-between;
-            font-style: italic;
-            font-size: 11pt;
-            margin-bottom: 4px;
-        }
-
-        .item-title {
-            color: #000;
-        }
-
-        .item-location, .item-date {
-            font-weight: normal;
-            font-style: normal;
-        }
-
-        .tech-stack {
-            color: #A30000; /* Dark red/crimson */
-            font-style: italic;
-        }
-
-        ul {
-            padding-left: 20px;
-            margin-top: 4px;
-        }
-
-        li {
-            font-size: 11pt;
-            margin-bottom: 4px;
-        }
-
-        /* Skills */
-        .skills-table {
-            width: 100%;
-            border-collapse: collapse;
-            font-size: 11pt;
-        }
-
-        .skills-table td {
-            padding: 2px 0;
-            vertical-align: top;
-        }
-
-        .skills-category {
-            font-weight: bold;
-            width: 180px;
-        }
-
-        /* Print Settings */
-        @media print {
-            body {
-                background: none;
-            }
-            .resume-container {
-                margin: 0;
-                padding: 0;
-                box-shadow: none;
-                max-width: none;
-                width: 100%;
-            }
-            @page {
-                size: A4;
-                margin: 20mm;
-            }
-        }
-    </style>
+  @media screen { body { background: #e5e7eb; padding: 8mm 0; } .page { box-shadow: 0 8px 30px rgba(0,0,0,.15); } }
+  @media print  { body { padding: 0; } .page { box-shadow: none; } }
+</style>
 </head>
 <body>
+<div class="page">
+  <div class="top-block"></div>
 
-    <div class="resume-container">
-        
-        <!-- Header -->
-        <header>
-            <h1>Miftahul Islam Tashfin</h1>
-            <div class="contact-info">
-                Narayanganj, Dhaka, Bangladesh | +880 1731 955291 | <a href="mailto:mwtsfn@gmail.com">mwtsfn@gmail.com</a><br>
-                <a href="https://tashfinn.github.io" target="_blank">tashfinn.github.io</a> | 
-                <a href="https://linkedin.com/in/tashfinn" target="_blank">linkedin.com/in/tashfinn</a> | 
-                <a href="https://github.com/tashfinn" target="_blank">github.com/tashfinn</a>
-            </div>
-        </header>
+  <!-- ================= HEADER ================= -->
+  <header>
+    <div class="photo" role="img" aria-label="Photo of Miftahul Islam Tashfin"></div>
+    <div>
+      <h1>Miftahul Islam<br><b>Tashfin</b></h1>
+      <div class="title">Full-Stack Web Developer</div>
+      <div class="open">Open to full-time developer roles, freelance projects &amp; remote work</div>
+      <div class="contact">
+        <span><svg viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg><a href="tel:+8801731955291">+880 1731 955291</a></span>
+        <span><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M16 8v5a3 3 0 0 0 6 0v-1a10 10 0 1 0-4 8"/></svg><a href="mailto:mwtsfn@gmail.com">mwtsfn@gmail.com</a></span>
+        <span><svg viewBox="0 0 24 24"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg>Narayanganj, Dhaka, Bangladesh</span>
+        <span><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 0 20M12 2a15 15 0 0 0 0 20"/></svg><a href="https://tashfinn.github.io">tashfinn.github.io</a></span>
+      </div>
+    </div>
+  </header>
 
-        <!-- Summary -->
-        <div class="summary">
-            Passionate and results-driven Software Engineering student at East West University with a strong foundation in modern technologies. Experienced in full-stack web and mobile app development, database management, and UI/UX design. Demonstrated leadership as an active committee member in technical university clubs. Eager to apply technical knowledge and problem-solving skills to build scalable, user-centered digital solutions.
+  <!-- ================= BODY ================= -->
+  <div class="cols">
+
+    <!-- ---------- LEFT ---------- -->
+    <div>
+      <section>
+        <h2>Summary</h2>
+        <p class="summary">Full-stack web developer and final-year CSE student at East West University. Builds websites for clients in Bangladesh and Dubai, from WordPress and WooCommerce shops to custom React and Next.js platforms, and has published Chrome and VS Code extensions.</p>
+      </section>
+
+      <section>
+        <h2>Education</h2>
+        <div class="edu"><b>B.Sc. in Computer Science &amp; Engineering</b><span>East West University, Dhaka</span><span class="yr">2022 – 2026</span></div>
+        <div class="edu"><b>HSC, Science · GPA 5.00</b><span>Government Laboratory High School · <span class="yr" style="display:inline">2021</span></span></div>
+        <div class="edu"><b>SSC, Science · GPA 5.00</b><span>Tanjimul Ummah Madrasah · <span class="yr" style="display:inline">2019</span></span></div>
+      </section>
+
+      <section>
+        <h2>Skills</h2>
+        <div class="skills">
+          <p><b>Languages:</b> JavaScript, TypeScript, Python, Java, C/C++, PHP, SQL</p>
+          <p><b>Frontend:</b> React, Next.js, Tailwind CSS, HTML5, CSS3</p>
+          <p><b>Backend:</b> Node.js, Express, REST APIs</p>
+          <p><b>Databases:</b> MongoDB, PostgreSQL, MySQL, Firebase</p>
+          <p><b>CMS:</b> WordPress, WooCommerce</p>
+          <p><b>AI Tools:</b> Claude, Claude Code, Codex, Antigravity, LLM API integration</p>
+          <p><b>Tools:</b> Git, GitHub, Vercel, Linux, Figma, UI/UX</p>
         </div>
+      </section>
 
-        <!-- Education -->
-        <section>
-            <h2 class="section-title">Education</h2>
-            
-            <div class="item">
-                <div class="item-row-1">
-                    <span class="item-title">East West University</span>
-                    <span class="item-location">Dhaka, Bangladesh</span>
-                </div>
-                <div class="item-row-2">
-                    <span>B.Sc. in Computer Science and Engineering</span>
-                    <span class="item-date">2022 - Present</span>
-                </div>
-            </div>
 
-            <div class="item">
-                <div class="item-row-1">
-                    <span class="item-title">Government Laboratory High School (HSC)</span>
-                    <span class="item-location">Dhaka, Bangladesh</span>
-                </div>
-                <div class="item-row-2">
-                    <span>Higher Secondary Certificate (Science)</span>
-                    <span class="item-date">2021</span>
-                </div>
-            </div>
+      <section>
+        <h2>Leadership</h2>
+        <div class="edu"><b>Creative Secretary</b><span>EWU Computer Programming Club</span><span class="yr">Oct 2025 – Sep 2026</span><span class="yr">Sub-Executive, May 2024 – Oct 2025</span></div>
+        <ul class="dots">
+          <li>Led creative direction for the club's tech events, workshops and contests.</li>
+          <li>Executive, Honda presents GameCon Season 1 (2025); Sub-Executive, EWU CSE Fest (2024).</li>
+        </ul>
+      </section>
 
-            <div class="item">
-                <div class="item-row-1">
-                    <span class="item-title">Tanjimul Ummah Madrasah (Dakhil/SSC)</span>
-                    <span class="item-location">Dhaka, Bangladesh</span>
-                </div>
-                <div class="item-row-2">
-                    <span>Secondary School Certificate (Science)</span>
-                    <span class="item-date">2019</span>
-                </div>
-            </div>
-        </section>
-
-        <!-- Technical Skills -->
-        <section>
-            <h2 class="section-title">Technical Skills</h2>
-            <table class="skills-table">
-                <tr>
-                    <td class="skills-category">Programming Languages</td>
-                    <td>: C, C++, Java, Python, PHP, JavaScript, TypeScript</td>
-                </tr>
-                <tr>
-                    <td class="skills-category">Web & Frameworks</td>
-                    <td>: React, Next.js, Node.js, Express, HTML5, CSS3, Tailwind CSS</td>
-                </tr>
-                <tr>
-                    <td class="skills-category">Databases & Cloud</td>
-                    <td>: MySQL, PostgreSQL, MongoDB, Firebase</td>
-                </tr>
-                <tr>
-                    <td class="skills-category">Tools & Design</td>
-                    <td>: Git, Linux, Figma, Android Studio, AutoCAD, UI/UX Design</td>
-                </tr>
-                <tr>
-                    <td class="skills-category">Soft Skills</td>
-                    <td>: Team Coordination, Project Management, Communication</td>
-                </tr>
-                <tr>
-                    <td class="skills-category">Languages</td>
-                    <td>: English, Bangla</td>
-                </tr>
-            </table>
-        </section>
-
-        <!-- Experience -->
-        <section>
-            <h2 class="section-title">Experience & Leadership</h2>
-            
-            <div class="item">
-                <div class="item-row-1">
-                    <span class="item-title">East West University Computer Programming Club</span>
-                    <span class="item-location">Dhaka, Bangladesh</span>
-                </div>
-                <div class="item-row-2">
-                    <span>Creative Secretary (Oct 2025 - Present) | Sub-Executive (May 2024 - Oct 2025)</span>
-                    <span class="item-date">May 2024 - Present</span>
-                </div>
-                <ul>
-                    <li>Leading creative direction, technical initiatives, and coordinating segments for major university tech events.</li>
-                    <li>Supervised volunteers, managed communication channels, and executed club workshops and competitions.</li>
-                </ul>
-            </div>
-
-            <div class="item">
-                <div class="item-row-1">
-                    <span class="item-title">Utsho Academic & Exam Care</span>
-                    <span class="item-location">Narayanganj, Bangladesh</span>
-                </div>
-                <div class="item-row-2">
-                    <span>E-Learning Coordinator</span>
-                    <span class="item-date">Oct 2025 - Apr 2026</span>
-                </div>
-                <ul>
-                    <li>Coordinated and managed digital learning platforms and infrastructure to ensure seamless accessibility for students.</li>
-                    <li>Streamlined online exam operations, cloud hosting parameters, and system architectures to maximize uptime.</li>
-                </ul>
-            </div>
-        </section>
-
-        <!-- Projects -->
-        <section>
-            <h2 class="section-title">Featured Projects</h2>
-            
-            <div class="item">
-                <div class="item-row-1">
-                    <span class="item-title">EWU ConnectED | Full-Stack University Platform</span>
-                </div>
-                <div class="item-row-2">
-                    <span class="tech-stack">Tech Stack: React, Node.js, Express, MongoDB</span>
-                </div>
-                <ul>
-                    <li>Developed a comprehensive full-stack platform designed to connect students, streamline communication, and share resources.</li>
-                    <li>Implemented modern web frameworks to ensure a highly responsive, cross-device user-friendly interface.</li>
-                </ul>
-            </div>
-
-            <div class="item">
-                <div class="item-row-1">
-                    <span class="item-title">DarkSight | Browser Extension</span>
-                </div>
-                <div class="item-row-2">
-                    <span class="tech-stack">Tech Stack: JavaScript, HTML/CSS, Chrome Extension API</span>
-                </div>
-                <ul>
-                    <li>Created an extension to actively detect and countermeasure manipulative dark UI patterns on e-commerce sites.</li>
-                    <li>Utilized DOM manipulation and pattern recognition algorithms to protect consumers from deceptive web practices.</li>
-                </ul>
-            </div>
-
-            <div class="item">
-                <div class="item-row-1">
-                    <span class="item-title">Lumiere | Modern E-Commerce Platform</span>
-                </div>
-                <div class="item-row-2">
-                    <span class="tech-stack">Tech Stack: MERN Stack, Next.js, Tailwind CSS</span>
-                </div>
-                <ul>
-                    <li>Built a scalable e-commerce platform focusing on seamless shopping experiences and secure checkout flows.</li>
-                    <li>Optimized frontend architecture for fast user response times and clean mobile responsiveness.</li>
-                </ul>
-            </div>
-        </section>
-
-        <!-- Achievements & Certifications -->
-        <section>
-            <h2 class="section-title">Achievements & Certifications</h2>
-            <ul>
-                <li>Sub-Executive, East West University CSE Fest (2024)</li>
-                <li>Executive, Honda Presents GameCon Season 1 (2025), hosted by EWU Computer Programming Club</li>
-                <li>Primary School Certificate Scholarship (2013)</li>
-                <li>The Scholars Forum Dhaka Scholarship (2013)</li>
-                <li>Maruf-Sharmin Smriti Sangstha Scholarship (2015)</li>
-            </ul>
-        </section>
-
+      <section>
+        <h2>Languages</h2>
+        <p>Bangla (native) · English (professional)</p>
+      </section>
     </div>
 
+    <!-- ---------- RIGHT ---------- -->
+    <div>
+      <section>
+        <h2>Experience</h2>
+
+        <div class="job">
+          <div class="job-head"><h3>Freelance Web Developer</h3><span class="yr">2026 – Present</span></div>
+          <div class="org">Self-employed · Remote</div>
+          <ul class="bul">
+            <li>Built <a class="link" href="https://vaporhub.ae">vaporhub.ae</a>, an online shop for a Dubai-based retailer, on WordPress and WooCommerce with a custom theme.</li>
+            <li>Designed and launched <a class="link" href="https://tonmoyphotography.com">tonmoyphotography.com</a>, a cinematic portfolio for a professional photographer (Next.js, MongoDB, Cloudinary), with an admin panel to upload, reorder and feature photos.</li>
+            <li>Developed <a class="link" href="https://github.com/tashfinn/Lumiere">Lumiere</a>, a full-stack e-commerce platform for a client: Next.js storefront with checkout, plus an Express and MongoDB admin dashboard.</li>
+            <li>Built <a class="link" href="https://aarostore.vercel.app">AARO</a>, an online store for a client (React, TypeScript, Python, MongoDB) with server-checked order pricing, coupons, an admin dashboard and automatic product sync from the supplier.</li>
+          </ul>
+        </div>
+
+        <div class="job">
+          <div class="job-head"><h3>E-Learning Coordinator</h3><span class="yr">Oct 2025 – Apr 2026</span></div>
+          <div class="org">Utsho Academic &amp; Exam Care · Narayanganj</div>
+          <ul class="bul">
+            <li>Ran the coaching centre's e-learning platform and online exams, including hosting and setup, so students could study and sit exams without downtime.</li>
+          </ul>
+        </div>
+
+      </section>
+
+      <section>
+        <h2>Projects</h2>
+
+        <div class="proj">
+          <div class="proj-head"><h3>DarkSight <small>· AI dark-pattern detector &amp; ad blocker</small></h3><a href="https://chromewebstore.google.com/detail/darksight/mnnemhahgmgloihobklbafgkjalkhddj">Chrome Web Store</a></div>
+          <div class="stack">JavaScript · Chrome Extension · AI / LLMs</div>
+          <p>Capstone project. A four-tier engine (text patterns, layout analysis, AI reasoning and AI vision) detects and neutralises 7 kinds of manipulative shopping tricks, with a built-in ad blocker.</p>
+        </div>
+
+        <div class="proj">
+          <div class="proj-head"><h3>CodeMentor <small>· AI programming mentor for VS Code</small></h3><a href="https://marketplace.visualstudio.com/items?itemName=CodeMentorAI.codementor-learning-assistant">VS Code Marketplace</a></div>
+          <div class="stack">TypeScript · VS Code Extension · LLM API</div>
+          <p>Lead developer. Pasted or AI-written code stays locked until the student passes an AI-generated quiz, explains it back or predicts its output.</p>
+        </div>
+
+        <div class="proj">
+          <div class="proj-head"><h3>EWU ConnectED <small>· University community platform</small></h3><a href="https://ewu-connected.vercel.app">Live demo</a></div>
+          <div class="stack">React · Node.js · Express · MongoDB</div>
+          <p>A shared space for East West University students and faculty to sign in, post updates and share academic resources.</p>
+        </div>
+
+        <div class="proj">
+          <div class="proj-head"><h3>TicTacToe Online <small>· Real-time multiplayer game</small></h3><a href="https://tictactoe-tashfin.vercel.app/">Live demo</a></div>
+          <div class="stack">Node.js · WebSockets · Java</div>
+          <p>Random matchmaking and private rooms, with web and Java desktop players in the same game.</p>
+        </div>
+
+        <div class="proj">
+          <div class="proj-head"><h3>MindQuery <small>· Serverless quiz app</small></h3><a href="https://github.com/tashfinn/mindquery">GitHub</a></div>
+          <div class="stack">JavaScript · Node.js · PostgreSQL · Vercel</div>
+          <p>Timed, randomised quizzes with a global leaderboard, running on serverless functions and a cloud Postgres database.</p>
+        </div>
+
+        <p class="more"><b>More on GitHub:</b> Adaptive Traffic Control Simulation, OpenGL Fishing Game, Blood Donor Manager, university network designs.</p>
+      </section>
+    </div>
+  </div>
+
+  <!-- ================= FOOTER ================= -->
+  <footer>
+    <a href="https://tashfinn.github.io"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 0 20M12 2a15 15 0 0 0 0 20"/></svg>tashfinn.github.io</a>
+    <a href="https://github.com/tashfinn"><svg viewBox="0 0 24 24"><path d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12.3 12.3 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/></svg>github.com/tashfinn</a>
+    <a href="https://www.linkedin.com/in/tashfinn/"><svg viewBox="0 0 24 24"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z"/><path d="M2 9h4v12H2z"/><circle cx="4" cy="4" r="2"/></svg>linkedin.com/in/tashfinn</a>
+  </footer>
+</div>
 </body>
 </html>
