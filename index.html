@@ -5,7 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Miftahul Islam Tashfin | Full-Stack Web Developer</title>
   <meta name="description" content="Miftahul Islam Tashfin is a full-stack web developer from Dhaka, Bangladesh, building websites, online stores and web apps for clients in Bangladesh and Dubai. Open to full-time, freelance and remote work.">
-  <meta name="theme-color" content="#f3f2ee">
+  <meta name="theme-color" content="#f3f2ee" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0f0f0e" media="(prefers-color-scheme: dark)">
 
   <meta property="og:title" content="Miftahul Islam Tashfin | Full-Stack Web Developer">
   <meta property="og:description" content="Websites, online stores, web apps and AI-powered tools. Open to full-time, freelance and remote work.">
@@ -21,7 +22,15 @@
 
   <link rel="preload" as="image" href="assets/img/portrait.webp">
   <link rel="stylesheet" href="assets/css/style.css">
-  <script>document.documentElement.classList.add('js');</script>
+  <script>
+    document.documentElement.classList.add('js');
+    (function () {
+      var t = null;
+      try { t = localStorage.getItem('tf-theme'); } catch (e) {}
+      if (!t) t = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      document.documentElement.setAttribute('data-theme', t);
+    })();
+  </script>
 </head>
 <body>
 
@@ -43,6 +52,7 @@
     <div class="cursor__ring"><span class="cursor__label">View</span></div>
   </div>
   <div class="grain" aria-hidden="true"></div>
+  <div class="progress" aria-hidden="true"><span></span></div>
 
   <!-- ============ Nav ============ -->
   <header class="nav">
@@ -51,14 +61,22 @@
         <span class="dot"></span><span>Available for work</span>
       </a>
       <nav class="nav__links" aria-label="Main">
-        <a href="#work" class="nav__link"><span data-roll>Work</span><sup>(09)</sup></a>
-        <a href="#services" class="nav__link"><span data-roll>Services</span><sup>(04)</sup></a>
-        <a href="#experience" class="nav__link"><span data-roll>Experience</span><sup>(04)</sup></a>
-        <a href="#contact" class="nav__link"><span data-roll>Contact</span></a>
+        <a href="#about" class="nav__link"><span data-roll>About</span></a>
+        <a href="#work" class="nav__link"><span data-roll>Work</span></a>
+        <a href="#services" class="nav__link"><span data-roll>Services</span></a>
+        <a href="#experience" class="nav__link"><span data-roll>Experience</span></a>
+        <a href="resume.html" target="_blank" rel="noopener" class="nav__link"><span data-roll>Resume</span></a>
       </nav>
       <div class="nav__right">
-        <a href="resume.html" target="_blank" rel="noopener" class="nav__link nav__resume"><span data-roll>Resume</span></a>
-        <a href="#contact" class="btn btn--dark btn--sm" data-magnetic><span data-roll>Let's talk</span> <i class="arrow">↗</i></a>
+        <div class="ver" role="group" aria-label="Portfolio version">
+          <a href="https://tashfinn.github.io/portfolio-v1/" class="ver__btn" title="Previous portfolio">v1</a>
+          <span class="ver__btn is-active" aria-current="page">v2</span>
+        </div>
+        <button class="theme-toggle" type="button" aria-label="Toggle dark mode" data-magnetic>
+          <svg class="theme-toggle__sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2.2M12 19.8V22M4.2 4.2l1.6 1.6M18.2 18.2l1.6 1.6M2 12h2.2M19.8 12H22M4.2 19.8l1.6-1.6M18.2 5.8l1.6-1.6"/></svg>
+          <svg class="theme-toggle__moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7Z"/></svg>
+        </button>
+        <a href="#contact" class="btn btn--dark btn--sm nav__cta" data-magnetic><span data-roll>Let's talk</span> <i class="arrow">↗</i></a>
         <button class="nav__burger" aria-label="Open menu" aria-expanded="false"><span></span><span></span></button>
       </div>
     </div>
@@ -66,11 +84,13 @@
 
   <div class="menu" aria-hidden="true">
     <nav class="menu__links">
-      <a href="#work"><span>Work</span><sup>09</sup></a>
-      <a href="#services"><span>Services</span><sup>04</sup></a>
-      <a href="#experience"><span>Experience</span><sup>04</sup></a>
+      <a href="#work"><span>Work</span></a>
+      <a href="#services"><span>Services</span></a>
+      <a href="#experience"><span>Experience</span></a>
+      <a href="#about"><span>About</span></a>
       <a href="#contact"><span>Contact</span></a>
       <a href="resume.html" target="_blank" rel="noopener"><span>Resume</span><sup>CV</sup></a>
+      <a href="https://tashfinn.github.io/portfolio-v1/"><span>Portfolio v1</span><sup>OLD</sup></a>
     </nav>
     <p class="menu__foot">mwtsfn@gmail.com</p>
   </div>
@@ -136,23 +156,47 @@
             <span class="watermark" aria-hidden="true">About</span>
             <h2 class="section__title" data-split-title>/About</h2>
           </div>
-          <p class="about__statement" data-words>
-            I'm Tashfin, a full-stack developer who turns ideas into fast, good-looking products. From WooCommerce shops in Dubai to custom React and Next.js platforms in Dhaka, I take a project from the first sketch to a live site, and I love building AI tools that make the web a little more honest.
-          </p>
+          <div class="about__layout">
+            <aside class="about__card" data-reveal data-tilt>
+              <div class="about__avatar"><img src="assets/img/portrait.webp" alt="" loading="lazy"></div>
+              <div class="about__who">
+                <strong>Miftahul Islam Tashfin</strong>
+                <span>Full-Stack Web Developer</span>
+              </div>
+              <dl class="about__facts">
+                <div><dt>Based in</dt><dd>Narayanganj, Dhaka</dd></div>
+                <div><dt>Studying</dt><dd>B.Sc. CSE, East West University</dd></div>
+                <div><dt>Focus</dt><dd>Web apps, online stores, AI tools</dd></div>
+                <div><dt>Open to</dt><dd>Full-time, freelance &amp; remote</dd></div>
+              </dl>
+              <a href="resume.html" target="_blank" rel="noopener" class="btn btn--dark about__btn" data-magnetic><span data-roll>View my resume</span> <i class="arrow">↗</i></a>
+            </aside>
+            <div class="about__text">
+              <p class="about__kicker" data-reveal><span class="dot"></span> Hello, I'm Tashfin</p>
+              <p class="about__statement" data-words>I turn ideas into fast, good-looking websites and web apps that people enjoy using.</p>
+              <div class="about__body">
+                <p data-reveal>From WooCommerce shops for a retailer in Dubai to custom React and Next.js platforms in Dhaka, I take projects from the first sketch to a live, working product: design, front end, back end and deployment.</p>
+                <p data-reveal>I also build AI-powered tools. <a href="#work/darksight" class="link">DarkSight</a> spots manipulative design on shopping sites, and <a href="#work/codementor" class="link">CodeMentor</a> helps students actually understand the code they write.</p>
+              </div>
+              <ul class="about__chips">
+                <li>Next.js</li><li>React</li><li>TypeScript</li><li>Node.js</li><li>WordPress</li><li>WooCommerce</li><li>MongoDB</li><li>LLM APIs</li>
+              </ul>
+            </div>
+          </div>
           <div class="about__grid">
-            <div class="stat" data-reveal>
+            <div class="stat">
               <span class="stat__num"><span data-counter="4">4</span></span>
               <span class="stat__label">Client launches in Bangladesh and Dubai</span>
             </div>
-            <div class="stat" data-reveal>
+            <div class="stat">
               <span class="stat__num"><span data-counter="2">2</span></span>
               <span class="stat__label">Published extensions on the Chrome Web Store and VS Code Marketplace</span>
             </div>
-            <div class="stat" data-reveal>
+            <div class="stat">
               <span class="stat__num"><span data-counter="9">9</span></span>
               <span class="stat__label">Featured projects, from storefronts to real-time games</span>
             </div>
-            <div class="stat stat--text" data-reveal>
+            <div class="stat stat--text">
               <span class="stat__num">B.Sc.</span>
               <span class="stat__label">Computer Science &amp; Engineering, East West University, 2022 – 2026</span>
             </div>
@@ -261,6 +305,21 @@
                 </div>
               </a>
             </article>
+            <article class="card card--more" data-cat="more">
+              <a href="https://github.com/tashfinn?tab=repositories" target="_blank" rel="noopener" class="card__link card__link--more" data-cursor="GitHub">
+                <div class="more">
+                  <div class="more__top">
+                    <span class="chip">More on GitHub</span>
+                    <svg class="more__gh" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.4c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.53-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.56-.29-5.25-1.28-5.25-5.68 0-1.26.45-2.28 1.19-3.08-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.8 1.19 1.82 1.19 3.08 0 4.41-2.7 5.38-5.26 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z"/></svg>
+                  </div>
+                  <h3 class="more__title">Explore more<br>projects <span class="more__arrow" aria-hidden="true">↗</span></h3>
+                  <div class="more__marquee" aria-hidden="true"><div class="more__track">
+                    <span>Adaptive Traffic Control</span><span>OpenGL Fishing Game</span><span>Blood Donor Manager</span><span>University Network</span><span>EastwestMart Network</span>
+                  </div></div>
+                  <p class="more__foot">Simulations, games, Android apps and network designs, all on github.com/tashfinn</p>
+                </div>
+              </a>
+            </article>
           </div>
         </div>
       </section>
@@ -338,29 +397,29 @@
           </div>
 
           <ul class="xp">
-            <li class="xp__row" data-reveal data-img="assets/img/work/vaporhub.jpg">
+            <li class="xp__row" data-img="assets/img/work/vaporhub.jpg">
               <div class="xp__main"><h3>Freelance Web Developer</h3><p>Self-employed · Remote</p></div>
               <p class="xp__note">Vapor Hub (Dubai), AARO, Lumiere and Tonmoy Photography: stores, portfolios and admin dashboards, built end to end.</p>
               <span class="xp__date">2026 – Now</span>
             </li>
-            <li class="xp__row" data-reveal>
+            <li class="xp__row">
               <div class="xp__main"><h3>Creative Secretary</h3><p>EWU Computer Programming Club</p></div>
               <p class="xp__note">Led creative direction for the club's tech events, workshops and programming contests.</p>
               <span class="xp__date">Oct 2025 – Sep 2026</span>
             </li>
-            <li class="xp__row" data-reveal>
+            <li class="xp__row">
               <div class="xp__main"><h3>E-Learning Coordinator</h3><p>Utsho Academic &amp; Exam Care</p></div>
               <p class="xp__note">Ran the e-learning platform and online exams, including hosting and setup, so students could study without downtime.</p>
               <span class="xp__date">Oct 2025 – Apr 2026</span>
             </li>
-            <li class="xp__row" data-reveal>
+            <li class="xp__row">
               <div class="xp__main"><h3>Sub-Executive</h3><p>EWU Computer Programming Club</p></div>
               <p class="xp__note">Helped organise club events, including the EWU CSE Fest.</p>
               <span class="xp__date">May 2024 – Oct 2025</span>
             </li>
           </ul>
 
-          <div class="edu" data-reveal>
+          <div class="edu">
             <span class="edu__label">Education</span>
             <div class="edu__main"><h3>B.Sc. in Computer Science &amp; Engineering</h3><p>East West University, Dhaka</p></div>
             <span class="xp__date">2022 – 2026</span>
@@ -406,6 +465,7 @@
         </div>
       </section>
 
+      <div class="bigname" aria-hidden="true"><span class="bigname__text" data-split>Tashfin</span></div>
       <footer class="footer">
         <span>© <span data-year>2026</span> Miftahul Islam Tashfin</span>
         <span class="footer__time">Dhaka <span data-clock>--:--</span></span>

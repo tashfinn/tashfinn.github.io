@@ -9,10 +9,11 @@
   const root = document.documentElement;
   const $ = (s, c = document) => c.querySelector(s);
   const $$ = (s, c = document) => Array.from(c.querySelectorAll(s));
-  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const reduced = false;
   const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
   const hasGsap = typeof window.gsap !== 'undefined' && typeof window.ScrollTrigger !== 'undefined';
-  const motion = hasGsap && !reduced;
+  // The owner wants the full motion design even when the OS asks for reduced motion.
+  const motion = hasGsap;
   if (motion) root.classList.add('motion');
   let lenis = null;
   let pvOpen = false, pvFromClick = false, savedScroll = 0;
@@ -150,8 +151,51 @@
       line.style.width = '';
       line.style.fontSize = (100 * width / w * 0.995) + 'px';
     });
+    const big = $('.bigname__text');
+    if (big) {
+      const box = big.parentElement, cs = getComputedStyle(box);
+      const avail = box.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+      big.style.fontSize = '100px';
+      big.style.width = 'max-content';
+      const bw = big.getBoundingClientRect().width;
+      big.style.width = '';
+      big.style.fontSize = (100 * avail / bw * 0.99) + 'px';
+    }
   }
   fitName();
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { fitName(); });
+
+  /* ---------------- Theme (light / dark) ---------------- */
+  const themeBtn = $('.theme-toggle');
+  const metaThemes = $$('meta[name="theme-color"]');
+  function applyTheme(t) {
+    root.setAttribute('data-theme', t);
+    try { localStorage.setItem('tf-theme', t); } catch (e) {}
+    metaThemes.forEach(m => m.setAttribute('content', t === 'dark' ? '#0f0f0e' : '#f3f2ee'));
+    if (themeBtn) themeBtn.setAttribute('aria-label', t === 'dark' ? 'Switch to light mode' : 'Switch to dark mode');
+  }
+  if (themeBtn) {
+    applyTheme(root.getAttribute('data-theme') === 'dark' ? 'dark' : 'light');
+    themeBtn.addEventListener('click', e => {
+      const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      const r = themeBtn.getBoundingClientRect();
+      const x = r.left + r.width / 2, y = r.top + r.height / 2;
+      const end = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
+      if (document.startViewTransition) {
+        const vt = document.startViewTransition(() => applyTheme(next));
+        vt.ready.then(() => {
+          document.documentElement.animate(
+            { clipPath: [`circle(0px at ${x}px ${y}px)`, `circle(${end}px at ${x}px ${y}px)`] },
+            { duration: 900, easing: 'cubic-bezier(.76,0,.24,1)', pseudoElement: '::view-transition-new(root)' }
+          );
+        }).catch(() => {});
+      } else {
+        root.classList.add('theme-anim');
+        applyTheme(next);
+        setTimeout(() => root.classList.remove('theme-anim'), 700);
+      }
+    });
+  }
 
   /* ---------------- Small things that never need GSAP ---------------- */
   const year = $('[data-year]'); if (year) year.textContent = new Date().getFullYear();
@@ -235,7 +279,7 @@
       const t = e.target;
       const view = t.closest && t.closest('[data-cursor]');
       const link = t.closest && t.closest('a, button, [data-spotlight]');
-      const dark = t.closest && t.closest('.experience, .menu, .pv__cta, .svc__item.is-open, .preloader');
+      const dark = t.closest && t.closest('.experience, .menu, .pv__cta, .svc__item.is-open, .card__link--more');
       cursor.classList.toggle('is-view', !!view);
       cursor.classList.toggle('is-link', !view && !!link);
       cursor.classList.toggle('is-dark', !!dark);
@@ -438,7 +482,7 @@
   gsap.set('[data-reveal]', { opacity: 0, y: 50 });
   ScrollTrigger.batch('[data-reveal]', {
     start: 'top 90%',
-    onEnter: batch => gsap.to(batch, { opacity: 1, y: 0, duration: 1.2, stagger: .08, overwrite: true })
+    onEnter: batch => gsap.to(batch, { opacity: 1, y: 0, duration: 1.2, stagger: .08, overwrite: true, clearProps: 'transform' })
   });
 
   /* ---------------- Work cards ---------------- */
@@ -446,6 +490,11 @@
     cards.forEach((card, i) => {
       const media = $('.card__media', card), img = $('.card__media img', card), body = $('.card__body', card);
       gsap.set(card, { opacity: 1 });
+      if (!media) {
+        gsap.fromTo(card, { clipPath: 'inset(100% 0% 0% 0% round 22px)', y: 60 }, { clipPath: 'inset(0% 0% 0% 0% round 22px)', y: 0, duration: 1.3, ease: 'expo.inOut', delay: (i % 2) * .1,
+          scrollTrigger: { trigger: card, start: 'top 94%', once: true } });
+        return;
+      }
       const tl = gsap.timeline({ scrollTrigger: { trigger: card, start: 'top 94%', once: true } });
       tl.fromTo(media, { clipPath: 'inset(100% 0% 0% 0% round 14px)' }, { clipPath: 'inset(0% 0% 0% 0% round 14px)', duration: 1.1, ease: 'expo.inOut', delay: (i % 2) * .1 })
         .fromTo(img, { scale: 1.35 }, { scale: 1.001, duration: 1.8, ease: 'expo.out' }, '<.2')
@@ -461,8 +510,9 @@
       const link = $('.card__link', card), img = $('.card__media img', card);
       const rx = gsap.quickTo(link, 'rotationX', { duration: .8, ease: 'power3' });
       const ry = gsap.quickTo(link, 'rotationY', { duration: .8, ease: 'power3' });
-      const ix = gsap.quickTo(img, 'xPercent', { duration: 1, ease: 'power3' });
-      const iy = gsap.quickTo(img, 'yPercent', { duration: 1, ease: 'power3' });
+      const noop = () => {};
+      const ix = img ? gsap.quickTo(img, 'xPercent', { duration: 1, ease: 'power3' }) : noop;
+      const iy = img ? gsap.quickTo(img, 'yPercent', { duration: 1, ease: 'power3' }) : noop;
       gsap.set(link, { transformPerspective: 1200 });
       card.addEventListener('mousemove', e => {
         const r = card.getBoundingClientRect();
@@ -499,6 +549,14 @@
         rTo(gsap.utils.clamp(-12, 12, (e.clientX - px) * .8)); px = e.clientX;
       });
     });
+    // Hide the preview when scrolling moves its row out from under a still pointer
+    const check = () => {
+      if (gsap.getProperty(preview, 'opacity') < .05) return;
+      const el = document.elementFromPoint(mouse.x, mouse.y);
+      const row = el && rows.find(r => r.contains(el));
+      if (!row || row.classList.contains('is-open')) gsap.to(preview, { opacity: 0, scale: .6, duration: .4, overwrite: 'auto' });
+    };
+    if (lenis) lenis.on('scroll', check); else window.addEventListener('scroll', check, { passive: true });
   }
   floatPreview($$('.svc__item'), $('.services .float-preview'));
   floatPreview($$('.xp__row'), $('.experience .float-preview'));
@@ -512,6 +570,56 @@
   /* ---------------- Contact ---------------- */
   gsap.fromTo('.contact__blobs', { scale: .7, opacity: 0 }, { scale: 1, opacity: .9, ease: 'none',
     scrollTrigger: { trigger: '.contact', start: 'top bottom', end: 'top 30%', scrub: true } });
+
+  /* ---------------- Scroll progress ---------------- */
+  gsap.to('.progress span', { scaleX: 1, ease: 'none',
+    scrollTrigger: { trigger: document.body, start: 'top top', end: 'bottom bottom', scrub: .3 } });
+
+  /* ---------------- Marquee skew with scroll velocity ---------------- */
+  const skewEls = $$('.marquee, .contact__marquee');
+  const skewTo = skewEls.map(el => gsap.quickTo(el, 'skewX', { duration: .6, ease: 'power3' }));
+  if (lenis) lenis.on('scroll', e => { const k = gsap.utils.clamp(-8, 8, (e.velocity || 0) * -.35); skewTo.forEach(f => f(k)); });
+  gsap.ticker.add(() => { if (Math.abs(vel) < .2) skewTo.forEach(f => f(0)); });
+
+  /* ---------------- Big footer name ---------------- */
+  const big = $$('.bigname .ch > span');
+  if (big.length) {
+    gsap.fromTo(big, { yPercent: 110, rotate: 8 }, { yPercent: 0, rotate: 0, duration: 1.4, stagger: .06, ease: 'expo.out',
+      scrollTrigger: { trigger: '.bigname', start: 'top 92%' } });
+  }
+
+  /* ---------------- About card tilt + parallax ---------------- */
+  $$('[data-tilt]').forEach(el => {
+    if (!finePointer) return;
+    const rx = gsap.quickTo(el, 'rotationX', { duration: .8, ease: 'power3' });
+    const ry = gsap.quickTo(el, 'rotationY', { duration: .8, ease: 'power3' });
+    gsap.set(el, { transformPerspective: 1000 });
+    el.addEventListener('mousemove', e => {
+      const r = el.getBoundingClientRect();
+      ry(((e.clientX - r.left) / r.width - .5) * 8); rx(-((e.clientY - r.top) / r.height - .5) * 8);
+    });
+    el.addEventListener('mouseleave', () => { rx(0); ry(0); });
+  });
+  $$('.about__chips li').forEach((li, i) => gsap.set(li, { transformOrigin: i % 2 ? 'left center' : 'right center' }));
+  const chips = $$('.about__chips li');
+  if (chips.length) {
+    gsap.fromTo(chips, { opacity: 0, y: 30, scale: .8 }, { opacity: 1, y: 0, scale: 1, duration: .9, stagger: .05, ease: 'back.out(2)', clearProps: 'transform',
+      scrollTrigger: { trigger: '.about__chips', start: 'top 92%' } });
+  }
+
+  /* ---------------- Stats: stagger up ---------------- */
+  const stats = $$('.stat');
+  if (stats.length) {
+    gsap.fromTo(stats, { y: 80, opacity: 0, rotate: (i) => (i % 2 ? 3 : -3) }, { y: 0, opacity: 1, rotate: 0, duration: 1.3, stagger: .1, ease: 'expo.out', clearProps: 'transform',
+      scrollTrigger: { trigger: '.about__grid', start: 'top 88%' } });
+  }
+
+  /* ---------------- Experience rows slide in ---------------- */
+  const xps = $$('.xp__row, .edu');
+  if (xps.length) {
+    xps.forEach(row => gsap.fromTo(row, { opacity: 0, x: -40 }, { opacity: 1, x: 0, duration: 1.2, ease: 'expo.out', clearProps: 'transform',
+      scrollTrigger: { trigger: row, start: 'top 92%' } }));
+  }
 
   /* ---------------- Project view ---------------- */
   initProjectView(gsap);
@@ -556,15 +664,15 @@
         $$('.filters__btn', filters).forEach(b => { b.classList.toggle('is-active', b === btn); b.setAttribute('aria-selected', String(b === btn)); });
         moveGlider();
         const f = btn.dataset.filter;
-        const show = c => f === 'all' || c.dataset.cat === f;
+        const show = c => f === 'all' || c.dataset.cat === f || c.dataset.cat === 'more';
         if (!g) { all.forEach(c => c.classList.toggle('is-hidden', !show(c))); return; }
         busy = true;
         const visible = all.filter(c => !c.classList.contains('is-hidden'));
         g.to(visible, { opacity: 0, y: 30, scale: .97, duration: .35, stagger: .03, ease: 'power2.in', onComplete: () => {
           all.forEach(c => c.classList.toggle('is-hidden', !show(c)));
           const next = all.filter(show);
-          g.set(next.map(c => $('.card__media', c)), { clipPath: 'inset(0% 0% 0% 0% round 14px)' });
-          g.set(next.map(c => $('.card__body', c)), { opacity: 1, y: 0 });
+          g.set(next.map(c => $('.card__media', c)).filter(Boolean), { clipPath: 'inset(0% 0% 0% 0% round 14px)' });
+          g.set(next.map(c => $('.card__body', c)).filter(Boolean), { opacity: 1, y: 0 });
           g.fromTo(next, { opacity: 0, y: 60, scale: .97 }, { opacity: 1, y: 0, scale: 1, duration: 1, stagger: .07, ease: 'expo.out',
             onComplete: () => { busy = false; } });
           window.ScrollTrigger && window.ScrollTrigger.refresh();
