@@ -739,3 +739,9 @@ a.ver__btn:hover { color: var(--ink); background: var(--bg-2); }
   .stack__layout .stack__grid { grid-template-columns: 1fr; }
   .vmq__track span { font-size: 12.5px; min-height: 50px; }
 }
+
+/* Phones and tablets can't hover, so show the photos in colour there */
+@media (hover: none) {
+  .hero__img--mono, .about__avatar img { filter: none; }
+  .hero__img--color { display: none; }
+}
