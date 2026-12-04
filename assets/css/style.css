@@ -756,3 +756,6 @@ a.ver__btn:hover { color: var(--ink); background: var(--bg-2); }
 @media (max-width: 900px) {
   .menu__links { display: flex; flex-direction: column; gap: clamp(8px, 2.3vh, 22px); }
 }
+
+/* About photo: zoomed in so the portrait fills the card (head to chest) */
+.about__avatar img { height: 122%; bottom: -16%; }
