@@ -751,3 +751,8 @@ a.ver__btn:hover { color: var(--ink); background: var(--bg-2); }
 .hero__role .role__word { display: inline-block; white-space: nowrap; }
 .hero__role .role__ch { display: inline-block; transform-origin: 50% 100%; will-change: transform; }
 .nowrap { white-space: nowrap; }
+
+/* Mobile menu: more breathing room between the links */
+@media (max-width: 900px) {
+  .menu__links { display: flex; flex-direction: column; gap: clamp(8px, 2.3vh, 22px); }
+}
