@@ -509,7 +509,9 @@
     const wm = $('.watermark', head);
     if (wm) {
       const center = head.classList.contains('section__head--center');
-      gsap.fromTo(wm, { x: center ? '6%' : '-4%', opacity: 0 }, { x: center ? '-6%' : '8%', opacity: 1, ease: 'none',
+      // Keep the vertical offset in percent so it stays right when the window is resized
+      gsap.set(wm, { x: 0, y: 0, yPercent: -58 });
+      gsap.fromTo(wm, { xPercent: center ? -44 : -4, opacity: 0 }, { xPercent: center ? -56 : 8, opacity: 1, ease: 'none',
         scrollTrigger: { trigger: head, start: 'top bottom', end: 'bottom top', scrub: true } });
     }
   });
