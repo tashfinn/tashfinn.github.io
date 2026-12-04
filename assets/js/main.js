@@ -310,6 +310,7 @@
   window.addEventListener('mousemove', e => { mouse.x = e.clientX; mouse.y = e.clientY; }, { passive: true });
 
   /* ---------------- Preloader + hero intro ---------------- */
+  let bloomPortrait = () => {};
   const pre = $('.preloader');
   const seen = sessionStorage.getItem('tf-seen') === '1';
   const counter = { v: 0 };
@@ -349,20 +350,46 @@
     });
   });
 
+  function scramble(el, delay = 0) {
+    if (!el) return;
+    const finalText = el.textContent;
+    const glyphs = '!<>-_\\/[]{}=+*^?#ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+    const o = { p: 0 };
+    el.setAttribute('aria-label', finalText);
+    gsap.to(o, { p: 1, duration: 1.4, delay, ease: 'power2.out',
+      onUpdate: () => {
+        const n = Math.floor(o.p * finalText.length);
+        let out = '';
+        for (let i = 0; i < finalText.length; i++) {
+          const ch = finalText[i];
+          if (i < n || ch === ' ') out += ch;
+          else out += glyphs[(Math.random() * glyphs.length) | 0];
+        }
+        el.textContent = out;
+      },
+      onComplete: () => { el.textContent = finalText; } });
+  }
+
   function revealSite() {
     sessionStorage.setItem('tf-seen', '1');
     const tl = gsap.timeline({
       onComplete: () => { pre.remove(); if (lenis) lenis.start(); ScrollTrigger.refresh(); routeFromHash(true); }
     });
-    tl.to('.preloader__inner', { yPercent: -30, opacity: 0, duration: .7, ease: 'power3.in' })
-      .to(pre, { clipPath: 'inset(0 0 100% 0)', duration: 1, ease: 'expo.inOut' }, '-=.25')
-      .addLabel('in', '-=.45')
-      .fromTo('.hero__line--outline .ch > span', { yPercent: 105 }, { yPercent: 0, duration: 1.3, stagger: .035 }, 'in')
-      .fromTo('.hero__line--solid .ch > span', { yPercent: 105 }, { yPercent: 0, duration: 1.3, stagger: .05 }, 'in+=.15')
-      .fromTo('.hero__portrait', { opacity: 0, y: 140, scale: 1.04 }, { opacity: 1, y: 0, scale: 1, duration: 1.6 }, 'in+=.25')
-      .fromTo('.nav__inner', { opacity: 0, y: -30 }, { opacity: 1, y: 0, duration: 1.1 }, 'in+=.5')
-      .fromTo('[data-hero-fade]', { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 1.1, stagger: .08 }, 'in+=.6')
-      .fromTo('.hero__social li', { opacity: 0, x: 40 }, { opacity: 1, x: 0, duration: 1.1, stagger: .07 }, 'in+=.7');
+    const desktop = window.innerWidth > 900;
+    tl.to('.preloader__inner', { yPercent: -40, opacity: 0, duration: .6, ease: 'power3.in' })
+      .to('.preloader__cols i', { yPercent: -100, duration: 1.1, stagger: { each: .07, from: 'center' }, ease: 'expo.inOut' }, '-=.15')
+      .addLabel('in', '-=.75')
+      .fromTo('.hero__orb', { scale: .2, opacity: 0 }, { scale: 1, opacity: 1, duration: 2.4, ease: 'expo.out' }, 'in')
+      .fromTo('.hero__ring', { scale: .5, opacity: 0, rotate: -120 }, { scale: 1, opacity: 1, rotate: 0, duration: 2.6, ease: 'expo.out' }, 'in+=.15')
+      .fromTo('.hero__line--outline .ch > span', { yPercent: 110, rotateX: -90 }, { yPercent: 0, rotateX: 0, duration: 1.4, stagger: { each: .03, from: 'center' } }, 'in')
+      .fromTo('.hero__line--solid .ch > span', { yPercent: 110, rotateX: -90 }, { yPercent: 0, rotateX: 0, duration: 1.4, stagger: { each: .055, from: 'center' } }, 'in+=.12')
+      .fromTo('.hero__portrait', { opacity: 1, yPercent: desktop ? 100 : 60, scale: 1.08 }, { yPercent: 0, scale: 1, duration: 2, ease: 'expo.out' }, 'in+=.3')
+      .add(() => bloomPortrait(), 'in+=1.3')
+      .fromTo('.nav__inner', { opacity: 0, yPercent: -120 }, { opacity: 1, yPercent: 0, duration: 1.2 }, 'in+=.5')
+      .fromTo('.nav__inner > *, .nav__links > a', { opacity: 0, y: -14 }, { opacity: 1, y: 0, duration: .9, stagger: .05 }, 'in+=.75')
+      .fromTo('[data-hero-fade]', { opacity: 0, y: 40, filter: 'blur(10px)' }, { opacity: 1, y: 0, filter: 'blur(0px)', duration: 1.2, stagger: .09, clearProps: 'filter' }, 'in+=.7')
+      .add(() => scramble($('.hero__role')), 'in+=.75')
+      .fromTo('.hero__social li', { opacity: 0, x: 60, rotate: 6 }, { opacity: 1, x: 0, rotate: 0, duration: 1.2, stagger: .07, clearProps: 'transform' }, 'in+=.85');
   }
 
   /* ---------------- Hero: scroll + pointer ---------------- */
@@ -372,7 +399,9 @@
     const t = gsap.timeline({ scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
     t.to('.hero__name', { yPercent: -28, scale: .92, opacity: .25, ease: 'none' }, 0)
      .to('.hero__portrait', { yPercent: 10, scale: .94, ease: 'none' }, 0)
-     .to('.hero__intro, .hero__social', { y: -60, opacity: 0, ease: 'none' }, 0);
+     .to('.hero__intro, .hero__social', { y: -60, opacity: 0, ease: 'none' }, 0)
+     .to('.hero__ring', { scale: 1.35, rotate: 60, opacity: 0, ease: 'none' }, 0)
+     .to('.hero__orb', { scale: 1.3, ease: 'none' }, 0);
   });
 
   // Pointer parallax on the name lines
@@ -385,6 +414,18 @@
     });
   }
 
+  // Letters wobble when the pointer passes over them
+  if (finePointer) {
+    $$('.hero__line .ch > span').forEach(s => s.addEventListener('mouseenter', () => {
+      gsap.fromTo(s, { skewX: -18, scaleY: .9 }, { skewX: 0, scaleY: 1, duration: 1.3, ease: 'elastic.out(1, .3)', overwrite: 'auto' });
+    }));
+    const ox = gsap.quickTo('.hero__orb span', 'x', { duration: 1.6, ease: 'power3' });
+    const oy = gsap.quickTo('.hero__orb span', 'y', { duration: 1.6, ease: 'power3' });
+    $('.hero').addEventListener('mousemove', e => {
+      ox((e.clientX / innerWidth - .5) * 80); oy((e.clientY / innerHeight - .5) * 50);
+    });
+  }
+
   // Colour spotlight on the portrait
   const portrait = $('.hero__portrait');
   const colorImg = $('.hero__img--color');
@@ -392,6 +433,15 @@
     const spot = { r: 0 };
     const setR = () => colorImg.style.setProperty('--r', spot.r + 'px');
     const setPos = (x, y) => { colorImg.style.setProperty('--mx', x + 'px'); colorImg.style.setProperty('--my', y + 'px'); };
+    // Intro: the photo warms up to full colour, then settles back to black and white
+    bloomPortrait = () => {
+      if (spot.r > 0) return;
+      setPos(portrait.offsetWidth / 2, portrait.offsetHeight / 2);
+      colorImg.style.setProperty('--r', (portrait.offsetHeight * 2) + 'px');
+      gsap.timeline({ onComplete: () => { if (spot.r === 0) setR(); gsap.set(colorImg, { opacity: 1 }); } })
+        .fromTo(colorImg, { opacity: 0 }, { opacity: 1, duration: 1.2, ease: 'power2.inOut' })
+        .to(colorImg, { opacity: 0, duration: 1.4, ease: 'power2.inOut' }, '+=.9');
+    };
     if (finePointer) {
       portrait.addEventListener('mouseenter', () => gsap.to(spot, { r: Math.max(150, portrait.offsetWidth * .3), duration: .9, ease: 'power3.out', onUpdate: setR }));
       portrait.addEventListener('mouseleave', () => gsap.to(spot, { r: 0, duration: .7, ease: 'power3.inOut', onUpdate: setR }));
@@ -447,7 +497,7 @@
   $$('.section__head').forEach(head => {
     const words = $$('.section__title .w > span', head);
     if (words.length) {
-      gsap.fromTo(words, { yPercent: 110 }, { yPercent: 0, duration: 1.2, stagger: .08,
+      gsap.fromTo(words, { yPercent: 110, rotate: 6 }, { yPercent: 0, rotate: 0, duration: 1.3, stagger: .08,
         scrollTrigger: { trigger: head, start: 'top 85%' } });
     }
     const wm = $('.watermark', head);
@@ -519,7 +569,8 @@
         const nx = (e.clientX - r.left) / r.width - .5, ny = (e.clientY - r.top) / r.height - .5;
         ry(nx * 5); rx(-ny * 5); ix(-nx * 3); iy(-ny * 3);
       });
-      card.addEventListener('mouseleave', () => { rx(0); ry(0); ix(0); iy(0); });
+      card.addEventListener('mouseleave', () => { rx(0); ry(0); ix(0); iy(0); if (img) gsap.to(img, { scale: 1.001, duration: 1.1, ease: 'expo.out', overwrite: 'auto' }); });
+      card.addEventListener('mouseenter', () => { if (img) gsap.to(img, { scale: 1.08, duration: 1.1, ease: 'expo.out', overwrite: 'auto' }); });
     });
   }
 
@@ -606,6 +657,25 @@
     gsap.fromTo(chips, { opacity: 0, y: 30, scale: .8 }, { opacity: 1, y: 0, scale: 1, duration: .9, stagger: .05, ease: 'back.out(2)', clearProps: 'transform',
       scrollTrigger: { trigger: '.about__chips', start: 'top 92%' } });
   }
+
+  /* ---------------- About avatar: clip reveal ---------------- */
+  const av = $('.about__avatar');
+  if (av) {
+    gsap.fromTo(av, { clipPath: 'inset(100% 0% 0% 0% round 20px)' }, { clipPath: 'inset(0% 0% 0% 0% round 20px)', duration: 1.4, ease: 'expo.inOut',
+      scrollTrigger: { trigger: '.about__card', start: 'top 85%' } });
+    gsap.fromTo($('img', av), { yPercent: 30, scale: 1.2 }, { yPercent: 0, scale: 1, duration: 1.8, ease: 'expo.out', clearProps: 'transform',
+      scrollTrigger: { trigger: '.about__card', start: 'top 85%' } });
+  }
+
+  /* ---------------- Services rows slide up ---------------- */
+  const svcs = $$('.svc__item');
+  if (svcs.length) {
+    gsap.fromTo(svcs, { opacity: 0, y: 60 }, { opacity: 1, y: 0, duration: 1.2, stagger: .1, ease: 'expo.out', clearProps: 'transform',
+      scrollTrigger: { trigger: '.svc', start: 'top 88%' } });
+  }
+
+  /* ---------------- Marquee drifts in ---------------- */
+  gsap.fromTo('.marquee__track', { x: 240 }, { x: 0, ease: 'none', scrollTrigger: { trigger: '.marquee', start: 'top bottom', end: 'top 40%', scrub: true } });
 
   /* ---------------- Stats: stagger up ---------------- */
   const stats = $$('.stat');

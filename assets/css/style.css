@@ -173,7 +173,7 @@ a:hover [data-roll] .roll__b, button:hover [data-roll] .roll__b, .svc__head:hove
 /* ---------- Preloader ---------- */
 .preloader { display: none; }
 .js .preloader {
-  display: flex; position: fixed; inset: 0; z-index: 100; background: var(--dark); color: var(--on-dark);
+  display: flex; position: fixed; inset: 0; z-index: 100; background: transparent; color: var(--on-dark);
   align-items: flex-end; padding: var(--pad);
 }
 .preloader__inner { width: 100%; }
@@ -680,3 +680,37 @@ a.ver__btn:hover { color: var(--ink); background: var(--bg-2); }
 }
 .about__layout { perspective: 1200px; }
 .btn { white-space: nowrap; }
+
+
+/* =========================================================
+   v2.2 intro + ambient motion
+   ========================================================= */
+.preloader__cols { position: absolute; inset: 0; display: flex; pointer-events: none; }
+.preloader__cols i { flex: 1; background: var(--dark); margin-right: -1px; }
+.preloader__inner { position: relative; z-index: 1; }
+
+.hero__orb, .hero__ring { position: absolute; left: 0; right: 0; margin: 0 auto; pointer-events: none; z-index: 0; border-radius: 50%; aspect-ratio: 1; }
+.hero__orb { bottom: -18vh; width: min(92vh, 980px); }
+.hero__orb span { position: absolute; inset: 0; border-radius: 50%;
+  background: radial-gradient(closest-side, var(--orb-1), var(--orb-2) 55%, transparent 100%);
+  animation: orbBreath 7s ease-in-out infinite alternate; }
+.hero__ring { bottom: -10vh; width: min(74vh, 800px); border: 1px solid var(--line); }
+.hero__ring::before { content: ""; position: absolute; inset: 9%; border-radius: 50%; border: 1px dashed var(--line); }
+.hero__ring i { position: absolute; inset: -1px; border-radius: 50%; animation: ringSpin 18s linear infinite; }
+.hero__ring i::after { content: ""; position: absolute; left: 50%; top: -5px; width: 9px; height: 9px; margin-left: -4.5px; border-radius: 50%; background: var(--green); box-shadow: 0 0 0 6px color-mix(in srgb, var(--green) 22%, transparent), 0 0 24px var(--green); }
+@keyframes orbBreath { from { transform: scale(.94); } to { transform: scale(1.06); } }
+@keyframes ringSpin { to { transform: rotate(360deg); } }
+:root { --orb-1: rgba(20,20,20,.10); --orb-2: rgba(20,20,20,.035); }
+[data-theme="dark"] { --orb-1: rgba(255,255,255,.10); --orb-2: rgba(255,255,255,.03); }
+.js.motion .hero__orb, .js.motion .hero__ring { opacity: 0; }
+.hero__line .ch { perspective: 600px; }
+.hero__line .ch > span { transform-origin: 50% 100%; }
+.hero__role .sc { color: var(--muted); }
+
+/* GSAP owns the card image transform (zoom on hover) */
+.js.motion .card__media img { transition: filter .8s var(--ease); }
+
+@media (max-width: 900px) {
+  .hero__orb { width: 130vw; bottom: auto; top: 26vh; }
+  .hero__ring { display: none; }
+}
