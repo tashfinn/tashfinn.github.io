@@ -168,9 +168,10 @@
   /* ---------------- Theme (light / dark) ---------------- */
   const themeBtn = $('.theme-toggle');
   const metaThemes = $$('meta[name="theme-color"]');
-  function applyTheme(t) {
+  // Light is the default for everyone; only a click on the toggle is remembered
+  function applyTheme(t, remember) {
     root.setAttribute('data-theme', t);
-    try { localStorage.setItem('tf-theme', t); } catch (e) {}
+    if (remember) { try { localStorage.setItem('tf-theme-choice', t); } catch (e) {} }
     metaThemes.forEach(m => m.setAttribute('content', t === 'dark' ? '#0f0f0e' : '#f3f2ee'));
     if (themeBtn) themeBtn.setAttribute('aria-label', t === 'dark' ? 'Switch to light mode' : 'Switch to dark mode');
   }
@@ -182,7 +183,7 @@
       const x = r.left + r.width / 2, y = r.top + r.height / 2;
       const end = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
       if (document.startViewTransition) {
-        const vt = document.startViewTransition(() => applyTheme(next));
+        const vt = document.startViewTransition(() => applyTheme(next, true));
         vt.ready.then(() => {
           document.documentElement.animate(
             { clipPath: [`circle(0px at ${x}px ${y}px)`, `circle(${end}px at ${x}px ${y}px)`] },
@@ -191,7 +192,7 @@
         }).catch(() => {});
       } else {
         root.classList.add('theme-anim');
-        applyTheme(next);
+        applyTheme(next, true);
         setTimeout(() => root.classList.remove('theme-anim'), 700);
       }
     });

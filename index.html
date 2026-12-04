@@ -5,8 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Miftahul Islam Tashfin | Software Engineer &amp; Full-Stack Web Developer</title>
   <meta name="description" content="Miftahul Islam Tashfin is a software engineer and full-stack web developer from Dhaka, Bangladesh, building websites, online stores and web apps for clients in Bangladesh and Dubai. Open to full-time, freelance and remote work.">
-  <meta name="theme-color" content="#f3f2ee" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#0f0f0e" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#f3f2ee">
 
   <meta property="og:title" content="Miftahul Islam Tashfin | Software Engineer &amp; Full-Stack Web Developer">
   <meta property="og:description" content="Websites, online stores, web apps and AI-powered tools. Open to full-time, freelance and remote work.">
@@ -26,9 +25,8 @@
     document.documentElement.classList.add('js');
     (function () {
       var t = null;
-      try { t = localStorage.getItem('tf-theme'); } catch (e) {}
-      if (!t) t = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-      document.documentElement.setAttribute('data-theme', t);
+      try { t = localStorage.getItem('tf-theme-choice'); } catch (e) {}
+      document.documentElement.setAttribute('data-theme', t === 'dark' ? 'dark' : 'light');
     })();
   </script>
 </head>
@@ -162,7 +160,7 @@
           </div>
           <div class="about__layout">
             <aside class="about__card" data-reveal data-tilt>
-              <div class="about__avatar"><img src="assets/img/portrait.webp" alt="" loading="lazy"></div>
+              <div class="about__avatar"><img src="assets/img/portrait-closeup.webp" alt="" loading="lazy" width="1122" height="1402"></div>
               <div class="about__who">
                 <strong>Miftahul Islam Tashfin</strong>
                 <span>Software Engineer &amp; Full-Stack Web Developer</span>
