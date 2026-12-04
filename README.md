@@ -2,7 +2,7 @@
 
 Source of my personal portfolio, live at [tashfinn.github.io](https://tashfinn.github.io).
 
-Full-stack web developer from Dhaka, Bangladesh, building websites, online stores, web apps and AI-powered tools. Open to full-time, freelance and remote work.
+Software engineer and full-stack web developer from Dhaka, Bangladesh, building websites, online stores, web apps and AI-powered tools. Open to full-time, freelance and remote work.
 
 ## What's inside
 

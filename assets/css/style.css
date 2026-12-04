@@ -750,3 +750,4 @@ a.ver__btn:hover { color: var(--ink); background: var(--bg-2); }
 .hero__role { overflow: hidden; padding-bottom: .12em; margin-bottom: calc(10px - .12em); min-height: 1.27em; perspective: 500px; }
 .hero__role .role__word { display: inline-block; white-space: nowrap; }
 .hero__role .role__ch { display: inline-block; transform-origin: 50% 100%; will-change: transform; }
+.nowrap { white-space: nowrap; }

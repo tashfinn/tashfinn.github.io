@@ -935,7 +935,7 @@
       pv.classList.remove('is-open');
       pv.setAttribute('aria-hidden', 'true');
       root.style.overflow = '';
-      document.title = 'Miftahul Islam Tashfin | Full-Stack Web Developer';
+      document.title = 'Miftahul Islam Tashfin | Software Engineer & Full-Stack Web Developer';
       window.scrollTo(0, savedScroll);
       if (lenis) { lenis.scrollTo(savedScroll, { immediate: true }); lenis.start(); }
       pvOpen = false;
