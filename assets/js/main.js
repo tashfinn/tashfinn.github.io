@@ -356,6 +356,40 @@
     });
   });
 
+  /* Rotating job titles: letters flip out upwards, the next title flips in from below */
+  function rotateRoles() {
+    const el = $('.hero__role');
+    if (!el || !el.dataset.roles) return;
+    const roles = el.dataset.roles.split('|');
+    let idx = 0;
+    const build = text => {
+      const w = document.createElement('span');
+      w.className = 'role__word';
+      for (const c of text) {
+        const s = document.createElement('span');
+        s.className = 'role__ch';
+        s.textContent = c === ' ' ? ' ' : c;
+        w.appendChild(s);
+      }
+      return w;
+    };
+    el.textContent = '';
+    let cur = build(roles[0]);
+    el.appendChild(cur);
+    const next = () => {
+      // Only animate while the hero is on screen and the tab is visible
+      if (document.hidden || el.getBoundingClientRect().bottom < 0) { gsap.delayedCall(2.8, next); return; }
+      idx = (idx + 1) % roles.length;
+      const old = cur, incoming = build(roles[idx]);
+      gsap.timeline({ onComplete: () => gsap.delayedCall(2.8, next) })
+        .to($$('.role__ch', old), { yPercent: -110, rotateX: 80, opacity: 0, duration: .5, stagger: .018, ease: 'power3.in' })
+        .add(() => { old.remove(); el.appendChild(incoming); cur = incoming; })
+        .fromTo($$('.role__ch', incoming), { yPercent: 110, rotateX: -80, opacity: 0, filter: 'blur(6px)' },
+          { yPercent: 0, rotateX: 0, opacity: 1, filter: 'blur(0px)', duration: .9, stagger: .025, ease: 'expo.out' });
+    };
+    gsap.delayedCall(.1, next);
+  }
+
   function scramble(el, delay = 0) {
     if (!el) return;
     const finalText = el.textContent;
@@ -394,7 +428,7 @@
       .fromTo('.nav__inner', { opacity: 0, yPercent: -120 }, { opacity: 1, yPercent: 0, duration: 1.2 }, 'in+=.5')
       .fromTo('.nav__inner > *, .nav__links > a', { opacity: 0, y: -14 }, { opacity: 1, y: 0, duration: .9, stagger: .05 }, 'in+=.75')
       .fromTo('[data-hero-fade]', { opacity: 0, y: 40, filter: 'blur(10px)' }, { opacity: 1, y: 0, filter: 'blur(0px)', duration: 1.2, stagger: .09, clearProps: 'filter' }, 'in+=.7')
-      .add(() => scramble($('.hero__role')), 'in+=.75')
+      .add(() => { scramble($('.hero__role')); gsap.delayedCall(4.2, rotateRoles); }, 'in+=.75')
       .fromTo('.hero__social li', { opacity: 0, x: 60, rotate: 6 }, { opacity: 1, x: 0, rotate: 0, duration: 1.2, stagger: .07, clearProps: 'transform' }, 'in+=.85');
   }
 
