@@ -1,275 +1,732 @@
-/**
- * Tashfin Portfolio — Bento-Grid Dark Luxe Interactive Scripts
- */
+/* =========================================================
+   Miftahul Islam Tashfin · Portfolio interactions
+   GSAP + ScrollTrigger for motion, Lenis for smooth scroll.
+   Everything degrades to a static, readable page without JS.
+   ========================================================= */
+(() => {
+  'use strict';
 
-document.addEventListener("DOMContentLoaded", () => {
-    // 1. Dynamic Current Year in Footer
-    const yearEl = document.getElementById("current-year");
-    if (yearEl) {
-        yearEl.textContent = new Date().getFullYear();
+  const root = document.documentElement;
+  const $ = (s, c = document) => c.querySelector(s);
+  const $$ = (s, c = document) => Array.from(c.querySelectorAll(s));
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+  const hasGsap = typeof window.gsap !== 'undefined' && typeof window.ScrollTrigger !== 'undefined';
+  const motion = hasGsap && !reduced;
+  if (motion) root.classList.add('motion');
+  let lenis = null;
+  let pvOpen = false, pvFromClick = false, savedScroll = 0;
+
+  /* ---------------- Project data ---------------- */
+  const PROJECTS = {
+    vaporhub: {
+      title: 'Vapor Hub', kicker: '/Client project', chips: ['Client', 'Dubai, UAE', 'E-commerce'],
+      lead: 'An online shop for a Dubai-based retail business, built on WordPress and WooCommerce with a custom theme, a full product catalog and card payments.',
+      meta: [['Role', 'Design & development'], ['Stack', 'WordPress, WooCommerce, PHP'], ['Type', 'Online store']],
+      links: [['Visit vaporhub.ae', 'https://vaporhub.ae'], ['GitHub', 'https://github.com/tashfinn/VaporHub']],
+      highlights: ['Custom WordPress theme designed around the brand', 'WooCommerce catalog with categories, flavour variations and a slide-out cart', 'Mobile-first checkout with card payments', 'Store settings the owner can manage from the WordPress admin'],
+      img: 'assets/img/work/vaporhub.jpg',
+      gallery: ['assets/img/work/vaporhub-product.jpg', 'assets/img/work/vaporhub-mobile.jpg']
+    },
+    tonmoy: {
+      title: 'Tonmoy Photography', kicker: '/Client project', chips: ['Client', 'Portfolio'],
+      lead: 'A cinematic portfolio for a professional photographer, with a secure moderator dashboard for drag-and-drop uploads, categories and featured work.',
+      meta: [['Role', 'Design & development'], ['Stack', 'Next.js, Framer Motion, MongoDB, Cloudinary'], ['Type', 'Portfolio + admin']],
+      links: [['Visit tonmoyphotography.com', 'https://tonmoyphotography.com'], ['GitHub', 'https://github.com/tashfinn/Photography-Showcase']],
+      highlights: ['Image-first, cinematic layouts with smooth motion', 'Admin panel to upload, reorder and feature photos', 'Images stored and optimised through Cloudinary', 'Categories from portraits and weddings to editorial work'],
+      img: 'assets/img/work/tonmoy.jpg'
+    },
+    aaro: {
+      title: 'AARO', kicker: '/Client project', chips: ['Client', 'Bangladesh', 'E-commerce'],
+      lead: 'An online lifestyle store for a Bangladesh retail client, built end to end: storefront, admin panel, offers, coupons, orders, customer accounts and a scheduled catalog sync.',
+      meta: [['Role', 'Full-stack development'], ['Stack', 'React, TypeScript, FastAPI, MongoDB'], ['Type', 'Online store']],
+      links: [['Visit live site', 'https://aarostore.vercel.app'], ['GitHub', 'https://github.com/tashfinn/AARO']],
+      highlights: ['Server-checked order pricing and coupons', 'Admin dashboard for products, offers and orders', 'Customer accounts with order history', 'Automatic product sync from the supplier store'],
+      img: 'assets/img/work/aaro.jpg'
+    },
+    lumiere: {
+      title: 'Lumiere', kicker: '/Client project', chips: ['Client', 'E-commerce'],
+      lead: 'A full-stack e-commerce platform built for a client, with a modern storefront (search, filters, offers, cart and checkout) and a complete admin back office.',
+      meta: [['Role', 'Full-stack development'], ['Stack', 'Next.js, Tailwind CSS, Express, MongoDB'], ['Type', 'Storefront + admin']],
+      links: [['GitHub', 'https://github.com/tashfinn/Lumiere']],
+      highlights: ['Next.js storefront with search, filters and offers', 'Cart and checkout flow', 'Express and MongoDB API', 'Admin dashboard to run products, offers and orders'],
+      img: 'assets/img/work/lumiere.jpg'
+    },
+    darksight: {
+      title: 'DarkSight', kicker: '/Chrome extension', chips: ['Product', 'Chrome Web Store', 'AI'],
+      lead: 'An AI-powered Chrome extension that detects and neutralises dark patterns on shopping sites, and blocks ads and trackers along the way.',
+      meta: [['Role', 'Developer'], ['Stack', 'JavaScript, Manifest V3, LLMs, Ollama'], ['Where', 'Chrome Web Store']],
+      links: [['Chrome Web Store', 'https://chromewebstore.google.com/detail/darksight/mnnemhahgmgloihobklbafgkjalkhddj'], ['Watch demo', 'https://youtu.be/QvUhCnfi37M'], ['GitHub', 'https://github.com/tashfinn/DarkSight']],
+      highlights: ['Four-tier engine: text patterns, layout analysis, AI reasoning and AI vision', 'Detects 7 kinds of manipulative shopping tricks', 'Highlight, hide or rewrite deceptive elements', 'Works with local Ollama models or cloud AI', 'Built-in ad and tracker blocker'],
+      img: 'assets/img/work/darksight.jpg'
+    },
+    codementor: {
+      title: 'CodeMentor', kicker: '/VS Code extension', chips: ['Product', 'VS Code Marketplace', 'AI'],
+      lead: 'A Socratic AI coding tutor for VS Code. Instead of handing out answers, it keeps pasted or AI-written code locked until the student passes a quiz, explains it back or predicts its output.',
+      meta: [['Role', 'Lead developer'], ['Stack', 'TypeScript, VS Code API, LLM API'], ['Where', 'VS Code Marketplace']],
+      links: [['VS Code Marketplace', 'https://marketplace.visualstudio.com/items?itemName=CodeMentorAI.codementor-learning-assistant'], ['GitHub', 'https://github.com/tashfinn/CodeMentor']],
+      highlights: ['Code unlocks only after a quiz, an explanation or an output prediction', 'Hints revealed step by step instead of full answers', 'Tracks how independently the student is working', 'Published on the VS Code Marketplace'],
+      img: 'assets/img/work/codementor.jpg'
+    },
+    ewu: {
+      title: 'EWU ConnectED', kicker: '/Web app', chips: ['Web app', 'Community'],
+      lead: 'A full-stack platform for East West University students and faculty to sign in, post updates, communicate and share academic resources, with secure login and media uploads.',
+      meta: [['Role', 'Full-stack development'], ['Stack', 'React, Node.js, Express, MongoDB'], ['Type', 'Community platform']],
+      links: [['Live demo', 'https://ewu-connected.vercel.app'], ['GitHub', 'https://github.com/tashfinn/ewu-connected']],
+      highlights: ['Secure sign-in for students and faculty', 'Posts, updates and shared academic resources', 'Media uploads', 'REST API on Node.js and Express'],
+      img: 'assets/img/work/ewu.jpg'
+    },
+    tictactoe: {
+      title: 'TicTacToe Online', kicker: '/Web app', chips: ['Web app', 'Real-time'],
+      lead: 'A real-time multiplayer game with random matchmaking and private rooms, where web players and Java desktop players meet in the same match.',
+      meta: [['Role', 'Developer'], ['Stack', 'Node.js, WebSockets, Java Swing'], ['Type', 'Multiplayer game']],
+      links: [['Play it', 'https://tictactoe-tashfin.vercel.app/'], ['GitHub', 'https://github.com/tashfinn/TicTacToe-Online']],
+      highlights: ['Random matchmaking or private room codes', 'Real-time moves over WebSockets', 'Web and Java desktop clients in the same game'],
+      img: 'assets/img/work/tictactoe.jpg'
+    },
+    mindquery: {
+      title: 'MindQuery', kicker: '/Web app', chips: ['Web app', 'Serverless'],
+      lead: 'A fast, serverless quiz app with randomised questions, a live timer, dark mode and a global leaderboard. It deploys automatically from GitHub to Vercel.',
+      meta: [['Role', 'Developer'], ['Stack', 'JavaScript, Node.js, PostgreSQL (Neon), Vercel'], ['Type', 'Quiz app']],
+      links: [['Play it', 'https://mindquery.vercel.app'], ['GitHub', 'https://github.com/tashfinn/mindquery']],
+      highlights: ['Timed, randomised quizzes', 'Global leaderboard on a cloud Postgres database', 'Serverless functions with automatic deploys', 'Dark mode'],
+      img: 'assets/img/work/mindquery.jpg'
     }
+  };
+  const ORDER = Object.keys(PROJECTS);
 
-    // 2. Interactive Spotlight Cursor Effect on Bento Cards
-    const bentoCards = document.querySelectorAll(".bento-card");
-    if (bentoCards.length > 0) {
-        bentoCards.forEach(card => {
-            card.addEventListener("mousemove", (e) => {
-                const rect = card.getBoundingClientRect();
-                const x = e.clientX - rect.left;
-                const y = e.clientY - rect.top;
-                card.style.setProperty("--mouse-x", `${x}px`);
-                card.style.setProperty("--mouse-y", `${y}px`);
-            });
-        });
+  /* ---------------- Text splitting ---------------- */
+  function splitChars(el) {
+    const text = el.textContent.trim();
+    el.textContent = '';
+    for (const c of text) {
+      const outer = document.createElement('span');
+      outer.className = 'ch';
+      const inner = document.createElement('span');
+      inner.textContent = c === ' ' ? ' ' : c;
+      outer.appendChild(inner);
+      el.appendChild(outer);
     }
-
-    // 2b. Interactive Landing, 3D Hover Tilt & Scroll Parallax on Portrait Photo
-    const portraitCard = document.getElementById("hero-portrait-card");
-    const photoWrapper = portraitCard ? portraitCard.querySelector(".portrait-photo-wrapper") : null;
-    const portraitImg = portraitCard ? portraitCard.querySelector(".portrait-img") : null;
-
-    if (portraitCard && photoWrapper) {
-        let isHovered = false;
-
-        // 1. Landing Entrance Animation (triggered on page load)
-        setTimeout(() => {
-            portraitCard.classList.add("landed");
-        }, 120);
-
-        // 2. Continuous Scroll-Driven Parallax Motion
-        function updateScrollParallax() {
-            if (isHovered) return;
-            const rect = portraitCard.getBoundingClientRect();
-            const windowHeight = window.innerHeight;
-
-            if (rect.top < windowHeight && rect.bottom > 0) {
-                const centerOffset = (rect.top + rect.height / 2) - (windowHeight / 2);
-                const progress = centerOffset / (windowHeight / 2); // -1.0 to +1.0
-
-                // 3D perspective pitch on wrapper as you scroll
-                const tiltX = progress * 7;
-                const translateY = progress * -16;
-                photoWrapper.style.transform = `perspective(900px) rotateX(${tiltX.toFixed(2)}deg) translateY(${translateY.toFixed(1)}px)`;
-
-                // Internal lens parallax on the image
-                if (portraitImg) {
-                    const imgShift = progress * 26;
-                    portraitImg.style.transform = `translateY(${(-8 + imgShift).toFixed(1)}%) scale(1.04)`;
-                }
-            }
-        }
-
-        let scrollTicking = false;
-        window.addEventListener("scroll", () => {
-            if (!scrollTicking) {
-                window.requestAnimationFrame(() => {
-                    updateScrollParallax();
-                    scrollTicking = false;
-                });
-                scrollTicking = true;
-            }
-        }, { passive: true });
-
-        // Initial check on page load
-        updateScrollParallax();
-
-        // 3. Interactive Mouse Hover 3D Tilt
-        portraitCard.addEventListener("mouseenter", () => {
-            isHovered = true;
-        });
-
-        portraitCard.addEventListener("mousemove", (e) => {
-            const rect = portraitCard.getBoundingClientRect();
-            const x = e.clientX - rect.left;
-            const y = e.clientY - rect.top;
-            const centerX = rect.width / 2;
-            const centerY = rect.height / 2;
-            const rotateX = ((y - centerY) / centerY) * -11;
-            const rotateY = ((x - centerX) / centerX) * 11;
-
-            photoWrapper.style.transform = `perspective(800px) rotateX(${rotateX.toFixed(2)}deg) rotateY(${rotateY.toFixed(2)}deg) scale3d(1.03, 1.03, 1.03)`;
-            if (portraitImg) {
-                portraitImg.style.transform = "translateY(-8%) scale(1.08)";
-            }
-        });
-
-        portraitCard.addEventListener("mouseleave", () => {
-            isHovered = false;
-            photoWrapper.style.transform = "perspective(800px) rotateX(0deg) rotateY(0deg) scale3d(1, 1, 1)";
-            setTimeout(() => {
-                if (!isHovered) {
-                    updateScrollParallax();
-                }
-            }, 350);
-        });
-    }
-
-    // 3. Live Dhaka Local Time Badge
-    function updateDhakaClock() {
-        const dhakaTimeBadge = document.getElementById("dhaka-time-badge");
-        const contactClockBadge = document.getElementById("contact-clock-badge");
-
-        try {
-            const now = new Date();
-            // Format time specifically for Asia/Dhaka (GMT+6)
-            const formatter = new Intl.DateTimeFormat('en-US', {
-                timeZone: 'Asia/Dhaka',
-                hour: '2-digit',
-                minute: '2-digit',
-                second: '2-digit',
-                hour12: true
-            });
-            const formattedTime = formatter.format(now);
-
-            if (dhakaTimeBadge) {
-                dhakaTimeBadge.textContent = `Dhaka: ${formattedTime}`;
-            }
-            if (contactClockBadge) {
-                contactClockBadge.textContent = formattedTime;
-            }
-        } catch (e) {
-            if (dhakaTimeBadge) dhakaTimeBadge.textContent = "Dhaka, BD (GMT+6)";
-        }
-    }
-
-    updateDhakaClock();
-    setInterval(updateDhakaClock, 1000);
-
-    // 4. One-Click Copy Email to Clipboard
-    const copyEmailCard = document.getElementById("copy-email-card");
-    const copyBadge = document.getElementById("copy-status-badge");
-
-    if (copyEmailCard && copyBadge) {
-        copyEmailCard.addEventListener("click", async () => {
-            const email = copyEmailCard.getAttribute("data-email") || "mwtsfn@gmail.com";
-            try {
-                await navigator.clipboard.writeText(email);
-                copyBadge.textContent = "Copied! ✓";
-                copyBadge.style.background = "#10b981";
-                copyBadge.style.color = "#09090b";
-
-                setTimeout(() => {
-                    copyBadge.textContent = "Copy";
-                    copyBadge.style.background = "";
-                    copyBadge.style.color = "";
-                }, 2200);
-            } catch (err) {
-                // Fallback for older browsers
-                const tempInput = document.createElement("input");
-                tempInput.value = email;
-                document.body.appendChild(tempInput);
-                tempInput.select();
-                document.execCommand("copy");
-                document.body.removeChild(tempInput);
-
-                copyBadge.textContent = "Copied! ✓";
-                setTimeout(() => {
-                    copyBadge.textContent = "Copy";
-                }, 2200);
-            }
-        });
-    }
-
-    // 5. Floating Navbar Scroll Blur Transition
-    const navbar = document.querySelector(".navbar");
-    if (navbar) {
-        window.addEventListener("scroll", () => {
-            if (window.scrollY > 30) {
-                navbar.classList.add("scrolled");
-            } else {
-                navbar.classList.remove("scrolled");
-            }
-        }, { passive: true });
-    }
-
-    // 6. Mobile Navigation Menu Toggle
-    const mobileBtn = document.getElementById("mobile-menu-btn");
-    const navLinks = document.getElementById("nav-links");
-    if (mobileBtn && navLinks) {
-        mobileBtn.addEventListener("click", () => {
-            navLinks.classList.toggle("open");
-            const icon = mobileBtn.querySelector("i");
-            if (icon) {
-                icon.className = navLinks.classList.contains("open") ? "ph ph-x" : "ph ph-list";
-            }
-        });
-
-        navLinks.querySelectorAll("a").forEach(link => {
-            link.addEventListener("click", () => {
-                navLinks.classList.remove("open");
-                const icon = mobileBtn.querySelector("i");
-                if (icon) icon.className = "ph ph-list";
-            });
-        });
-    }
-
-    // 7. Projects Category Filtering
-    const filterBtns = document.querySelectorAll(".filter-btn");
-    const projectCards = document.querySelectorAll(".project-bento-card");
-
-    if (filterBtns.length > 0 && projectCards.length > 0) {
-        filterBtns.forEach(btn => {
-            btn.addEventListener("click", () => {
-                const filter = btn.getAttribute("data-filter");
-
-                filterBtns.forEach(b => b.classList.remove("active"));
-                btn.classList.add("active");
-
-                projectCards.forEach(card => {
-                    const category = card.getAttribute("data-category");
-                    if (filter === "all" || category === filter) {
-                        card.style.display = "flex";
-                        setTimeout(() => {
-                            card.style.opacity = "1";
-                            card.style.transform = "translateY(0)";
-                        }, 20);
-                    } else {
-                        card.style.opacity = "0";
-                        card.style.transform = "translateY(16px)";
-                        setTimeout(() => {
-                            card.style.display = "none";
-                        }, 260);
-                    }
-                });
-            });
-        });
-    }
-
-    // 8. Scroll Reveal Animations with IntersectionObserver
-    const revealElements = document.querySelectorAll(".reveal");
-    if (revealElements.length > 0) {
-        const revealObserver = new IntersectionObserver((entries, observer) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    entry.target.classList.add("active");
-                    observer.unobserve(entry.target);
-                }
-            });
-        }, {
-            threshold: 0.1,
-            rootMargin: "0px 0px -40px 0px"
-        });
-
-        revealElements.forEach(el => revealObserver.observe(el));
-    }
-
-    // 9. Smooth Anchor Scrolling with Header Offset
-    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-        anchor.addEventListener("click", function (e) {
-            const targetId = this.getAttribute("href");
-            if (targetId === "#") return;
-            const targetElement = document.querySelector(targetId);
-            if (targetElement) {
-                e.preventDefault();
-                const offset = 80;
-                const elementPosition = targetElement.getBoundingClientRect().top;
-                const offsetPosition = elementPosition + window.pageYOffset - offset;
-
-                window.scrollTo({
-                    top: offsetPosition,
-                    behavior: "smooth"
-                });
-            }
-        });
+  }
+  function splitWords(el, wrap = true) {
+    const words = el.textContent.trim().split(/\s+/);
+    el.textContent = '';
+    words.forEach((w, i) => {
+      const outer = document.createElement('span');
+      if (wrap) {
+        outer.className = 'w';
+        const inner = document.createElement('span');
+        inner.textContent = w;
+        outer.appendChild(inner);
+      } else {
+        outer.className = 'wd';
+        outer.textContent = w;
+      }
+      el.appendChild(outer);
+      if (i < words.length - 1) el.appendChild(document.createTextNode(' '));
     });
-});
+  }
+  function splitRoll(el) {
+    const t = el.textContent;
+    el.innerHTML = '';
+    const a = document.createElement('span'); a.className = 'roll__a'; a.textContent = t;
+    const b = document.createElement('span'); b.className = 'roll__b'; b.textContent = t; b.setAttribute('aria-hidden', 'true');
+    el.append(a, b);
+  }
+  $$('[data-split]').forEach(splitChars);
+  $$('[data-split-title]').forEach(el => splitWords(el, true));
+  $$('[data-words]').forEach(el => splitWords(el, false));
+  $$('[data-roll]').forEach(splitRoll);
+
+  /* ---------------- Fit hero name to width ---------------- */
+  const name = $('.hero__name');
+  function fitName() {
+    if (!name) return;
+    const width = name.clientWidth;
+    $$('[data-fit]', name).forEach(line => {
+      line.style.fontSize = '100px';
+      line.style.width = 'max-content';
+      const w = line.getBoundingClientRect().width;
+      line.style.width = '';
+      line.style.fontSize = (100 * width / w * 0.995) + 'px';
+    });
+  }
+  fitName();
+
+  /* ---------------- Small things that never need GSAP ---------------- */
+  const year = $('[data-year]'); if (year) year.textContent = new Date().getFullYear();
+  const clock = $('[data-clock]');
+  const fmt = new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Dhaka', hour: '2-digit', minute: '2-digit', second: '2-digit' });
+  const tick = () => { if (clock) clock.textContent = fmt.format(new Date()) + ' GMT+6'; };
+  tick(); setInterval(tick, 1000);
+
+  $$('.copy-email').forEach(btn => {
+    const label = $('.roll__a', btn), label2 = $('.roll__b', btn);
+    const original = btn.dataset.email;
+    btn.addEventListener('click', async () => {
+      try { await navigator.clipboard.writeText(original); } catch (e) { window.location.href = 'mailto:' + original; return; }
+      btn.classList.add('is-copied');
+      if (label) { label.textContent = 'Copied to clipboard'; label2.textContent = 'Copied to clipboard'; }
+      setTimeout(() => {
+        btn.classList.remove('is-copied');
+        if (label) { label.textContent = original; label2.textContent = original; }
+      }, 1800);
+    });
+  });
+
+  // Mobile menu
+  const burger = $('.nav__burger');
+  const setMenu = open => {
+    root.classList.toggle('menu-open', open);
+    burger && burger.setAttribute('aria-expanded', String(open));
+    $('.menu').setAttribute('aria-hidden', String(!open));
+    if (lenis) open ? lenis.stop() : lenis.start();
+  };
+  burger && burger.addEventListener('click', () => setMenu(!root.classList.contains('menu-open')));
+
+  // Filter glider (works without GSAP too)
+  const filters = $('.filters');
+  const glider = $('.filters__glider');
+  function moveGlider() {
+    const active = $('.filters__btn.is-active');
+    if (!active || !glider) return;
+    glider.style.width = active.offsetWidth + 'px';
+    glider.style.transform = `translateX(${active.offsetLeft}px)`;
+  }
+  moveGlider();
+
+  /* ---------------- No-motion fallback ---------------- */
+  if (!motion) {
+    const pre = $('.preloader'); if (pre) pre.remove();
+    initFilters(null);
+    initServices(null);
+    initProjectView(null);
+    initAnchors();
+    window.addEventListener('resize', () => { fitName(); moveGlider(); });
+    return;
+  }
+
+  /* =========================================================
+     Motion
+     ========================================================= */
+  const { gsap, ScrollTrigger } = window;
+  gsap.registerPlugin(ScrollTrigger);
+  gsap.defaults({ ease: 'expo.out' });
+
+  // Smooth scroll
+  if (typeof window.Lenis !== 'undefined') {
+    lenis = new window.Lenis({ duration: 1.15, smoothWheel: true, wheelMultiplier: 1 });
+    lenis.on('scroll', ScrollTrigger.update);
+    gsap.ticker.add(t => lenis.raf(t * 1000));
+    gsap.ticker.lagSmoothing(0);
+  }
+
+  initAnchors();
+
+  /* ---------------- Cursor ---------------- */
+  const cursor = $('.cursor');
+  if (finePointer && cursor) {
+    root.classList.add('has-cursor');
+    const dot = $('.cursor__dot'), ring = $('.cursor__ring'), label = $('.cursor__label');
+    const dx = gsap.quickTo(dot, 'x', { duration: .08, ease: 'none' }), dy = gsap.quickTo(dot, 'y', { duration: .08, ease: 'none' });
+    const rx = gsap.quickTo(ring, 'x', { duration: .45, ease: 'power3' }), ry = gsap.quickTo(ring, 'y', { duration: .45, ease: 'power3' });
+    window.addEventListener('mousemove', e => {
+      dx(e.clientX); dy(e.clientY); rx(e.clientX); ry(e.clientY);
+      const t = e.target;
+      const view = t.closest && t.closest('[data-cursor]');
+      const link = t.closest && t.closest('a, button, [data-spotlight]');
+      const dark = t.closest && t.closest('.experience, .menu, .pv__cta, .svc__item.is-open, .preloader');
+      cursor.classList.toggle('is-view', !!view);
+      cursor.classList.toggle('is-link', !view && !!link);
+      cursor.classList.toggle('is-dark', !!dark);
+      if (view) label.textContent = view.dataset.cursor + ' ↗';
+    }, { passive: true });
+    document.addEventListener('mouseleave', () => cursor.classList.add('is-hidden'));
+    document.addEventListener('mouseenter', () => cursor.classList.remove('is-hidden'));
+  }
+
+  /* ---------------- Magnetic ---------------- */
+  function bindMagnetic(els) {
+    if (!finePointer) return;
+    els.forEach(el => {
+      const xTo = gsap.quickTo(el, 'x', { duration: .6, ease: 'power3' });
+      const yTo = gsap.quickTo(el, 'y', { duration: .6, ease: 'power3' });
+      el.addEventListener('mousemove', e => {
+        const r = el.getBoundingClientRect();
+        xTo((e.clientX - r.left - r.width / 2) * .3);
+        yTo((e.clientY - r.top - r.height / 2) * .35);
+      });
+      el.addEventListener('mouseleave', () => {
+        gsap.to(el, { x: 0, y: 0, duration: 1, ease: 'elastic.out(1, .35)' });
+      });
+    });
+  }
+  bindMagnetic($$('[data-magnetic]'));
+  const mouse = { x: -999, y: -999 };
+  window.addEventListener('mousemove', e => { mouse.x = e.clientX; mouse.y = e.clientY; }, { passive: true });
+
+  /* ---------------- Preloader + hero intro ---------------- */
+  const pre = $('.preloader');
+  const seen = sessionStorage.getItem('tf-seen') === '1';
+  const counter = { v: 0 };
+  const countEl = $('[data-count]');
+  const bar = $('.preloader__bar span');
+
+  const fontsReady = document.fonts ? document.fonts.ready : Promise.resolve();
+  const imgReady = new Promise(res => {
+    const img = $('.hero__img--mono');
+    if (!img || img.complete) return res();
+    img.addEventListener('load', res, { once: true });
+    img.addEventListener('error', res, { once: true });
+  });
+  const minTime = new Promise(res => setTimeout(res, seen ? 300 : 1400));
+
+  if (lenis) lenis.stop();
+  if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+  window.scrollTo(0, 0);
+  gsap.set('.hero__line .ch > span', { yPercent: 105 });
+  gsap.set('.curtain', { yPercent: 100 });
+
+  const preTl = gsap.timeline();
+  preTl.from('.preloader__name span', { yPercent: 110, duration: 1.1 })
+       .from('.preloader__row', { opacity: 0, y: 12, duration: .8 }, '<.2');
+  const countTween = gsap.to(counter, {
+    v: 90, duration: seen ? .4 : 1.4, ease: 'power2.inOut',
+    onUpdate: () => { countEl.textContent = Math.round(counter.v); gsap.set(bar, { scaleX: counter.v / 100 }); }
+  });
+
+  Promise.all([fontsReady, imgReady, minTime]).then(() => {
+    fitName(); moveGlider();
+    countTween.kill();
+    gsap.to(counter, {
+      v: 100, duration: .45, ease: 'power2.out',
+      onUpdate: () => { countEl.textContent = Math.round(counter.v); gsap.set(bar, { scaleX: counter.v / 100 }); },
+      onComplete: revealSite
+    });
+  });
+
+  function revealSite() {
+    sessionStorage.setItem('tf-seen', '1');
+    const tl = gsap.timeline({
+      onComplete: () => { pre.remove(); if (lenis) lenis.start(); ScrollTrigger.refresh(); routeFromHash(true); }
+    });
+    tl.to('.preloader__inner', { yPercent: -30, opacity: 0, duration: .7, ease: 'power3.in' })
+      .to(pre, { clipPath: 'inset(0 0 100% 0)', duration: 1, ease: 'expo.inOut' }, '-=.25')
+      .addLabel('in', '-=.45')
+      .fromTo('.hero__line--outline .ch > span', { yPercent: 105 }, { yPercent: 0, duration: 1.3, stagger: .035 }, 'in')
+      .fromTo('.hero__line--solid .ch > span', { yPercent: 105 }, { yPercent: 0, duration: 1.3, stagger: .05 }, 'in+=.15')
+      .fromTo('.hero__portrait', { opacity: 0, y: 140, scale: 1.04 }, { opacity: 1, y: 0, scale: 1, duration: 1.6 }, 'in+=.25')
+      .fromTo('.nav__inner', { opacity: 0, y: -30 }, { opacity: 1, y: 0, duration: 1.1 }, 'in+=.5')
+      .fromTo('[data-hero-fade]', { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 1.1, stagger: .08 }, 'in+=.6')
+      .fromTo('.hero__social li', { opacity: 0, x: 40 }, { opacity: 1, x: 0, duration: 1.1, stagger: .07 }, 'in+=.7');
+  }
+
+  /* ---------------- Hero: scroll + pointer ---------------- */
+  const isDesktop = () => window.innerWidth > 900;
+  const mm = gsap.matchMedia();
+  mm.add('(min-width: 901px)', () => {
+    const t = gsap.timeline({ scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
+    t.to('.hero__name', { yPercent: -28, scale: .92, opacity: .25, ease: 'none' }, 0)
+     .to('.hero__portrait', { yPercent: 10, scale: .94, ease: 'none' }, 0)
+     .to('.hero__intro, .hero__social', { y: -60, opacity: 0, ease: 'none' }, 0);
+  });
+
+  // Pointer parallax on the name lines
+  if (finePointer) {
+    const lines = $$('.hero__line');
+    const toX = lines.map(l => gsap.quickTo(l, 'x', { duration: 1.2, ease: 'power3' }));
+    $('.hero').addEventListener('mousemove', e => {
+      const nx = e.clientX / window.innerWidth - .5;
+      toX.forEach((f, i) => f(nx * (i ? -26 : 18)));
+    });
+  }
+
+  // Colour spotlight on the portrait
+  const portrait = $('.hero__portrait');
+  const colorImg = $('.hero__img--color');
+  if (portrait && colorImg) {
+    const spot = { r: 0 };
+    const setR = () => colorImg.style.setProperty('--r', spot.r + 'px');
+    const setPos = (x, y) => { colorImg.style.setProperty('--mx', x + 'px'); colorImg.style.setProperty('--my', y + 'px'); };
+    if (finePointer) {
+      portrait.addEventListener('mouseenter', () => gsap.to(spot, { r: Math.max(150, portrait.offsetWidth * .3), duration: .9, ease: 'power3.out', onUpdate: setR }));
+      portrait.addEventListener('mouseleave', () => gsap.to(spot, { r: 0, duration: .7, ease: 'power3.inOut', onUpdate: setR }));
+      portrait.addEventListener('mousemove', e => {
+        const r = portrait.getBoundingClientRect();
+        setPos(e.clientX - r.left, e.clientY - r.top);
+      });
+    } else {
+      // Touch: tap to bloom into full colour
+      let on = false;
+      portrait.addEventListener('click', e => {
+        const r = portrait.getBoundingClientRect();
+        setPos(e.clientX - r.left, e.clientY - r.top);
+        on = !on;
+        gsap.to(spot, { r: on ? portrait.offsetHeight * 1.5 : 0, duration: 1.2, ease: 'power3.inOut', onUpdate: setR });
+      });
+    }
+  }
+
+  /* ---------------- Nav state ---------------- */
+  const nav = $('.nav');
+  let lastY = 0;
+  const onScroll = y => {
+    nav.classList.toggle('is-scrolled', y > 40);
+    if (!root.classList.contains('menu-open')) nav.classList.toggle('is-hidden', y > lastY && y > 400);
+    lastY = y;
+  };
+  if (lenis) lenis.on('scroll', e => onScroll(e.scroll)); else window.addEventListener('scroll', () => onScroll(window.scrollY), { passive: true });
+
+  ScrollTrigger.create({
+    trigger: '.experience', start: 'top 40px', end: 'bottom 40px',
+    toggleClass: { targets: nav, className: 'is-dark' }
+  });
+
+  /* ---------------- Marquees (scroll-velocity aware) ---------------- */
+  const marquees = [];
+  function marquee(track, speed) {
+    track.innerHTML += track.innerHTML; // duplicate for a seamless loop
+    marquees.push(gsap.to(track, { xPercent: -50, duration: speed, ease: 'none', repeat: -1 }));
+  }
+  let vel = 0, dirSign = 1, ts = 1;
+  if (lenis) lenis.on('scroll', e => { vel = e.velocity || 0; if (Math.abs(vel) > .3) dirSign = vel < 0 ? -1 : 1; });
+  gsap.ticker.add(() => {
+    const target = dirSign * (1 + Math.min(Math.abs(vel) / 6, 5));
+    ts += (target - ts) * .08;
+    vel *= .9;
+    marquees.forEach(t => t.timeScale(ts));
+  });
+  const mt = $('.marquee__track'); if (mt) marquee(mt, 28);
+  const ct = $('.contact__track'); if (ct) marquee(ct, 30);
+
+  /* ---------------- Section heads ---------------- */
+  $$('.section__head').forEach(head => {
+    const words = $$('.section__title .w > span', head);
+    if (words.length) {
+      gsap.fromTo(words, { yPercent: 110 }, { yPercent: 0, duration: 1.2, stagger: .08,
+        scrollTrigger: { trigger: head, start: 'top 85%' } });
+    }
+    const wm = $('.watermark', head);
+    if (wm) {
+      const center = head.classList.contains('section__head--center');
+      gsap.fromTo(wm, { x: center ? '6%' : '-4%', opacity: 0 }, { x: center ? '-6%' : '8%', opacity: 1, ease: 'none',
+        scrollTrigger: { trigger: head, start: 'top bottom', end: 'bottom top', scrub: true } });
+    }
+  });
+  $$('.contact__title').forEach(t => {
+    gsap.fromTo($$('.w > span', t), { yPercent: 110 }, { yPercent: 0, duration: 1.3, stagger: .07,
+      scrollTrigger: { trigger: t, start: 'top 85%' } });
+  });
+
+  /* ---------------- About statement (scrubbed word reveal) ---------------- */
+  const words = $$('.about__statement .wd');
+  if (words.length) {
+    gsap.to(words, { opacity: 1, ease: 'none', stagger: .1,
+      scrollTrigger: { trigger: '.about__statement', start: 'top 80%', end: 'bottom 45%', scrub: .6 } });
+  }
+
+  /* ---------------- Counters ---------------- */
+  $$('[data-counter]').forEach(el => {
+    const end = +el.dataset.counter; const o = { v: 0 };
+    el.textContent = '0';
+    gsap.to(o, { v: end, duration: 1.8, ease: 'power3.out',
+      onUpdate: () => { el.textContent = String(Math.round(o.v)).padStart(2, '0'); },
+      scrollTrigger: { trigger: el, start: 'top 90%' } });
+  });
+
+  /* ---------------- Generic reveals ---------------- */
+  gsap.set('[data-reveal]', { opacity: 0, y: 50 });
+  ScrollTrigger.batch('[data-reveal]', {
+    start: 'top 90%',
+    onEnter: batch => gsap.to(batch, { opacity: 1, y: 0, duration: 1.2, stagger: .08, overwrite: true })
+  });
+
+  /* ---------------- Work cards ---------------- */
+  function revealCards(cards) {
+    cards.forEach((card, i) => {
+      const media = $('.card__media', card), img = $('.card__media img', card), body = $('.card__body', card);
+      gsap.set(card, { opacity: 1 });
+      const tl = gsap.timeline({ scrollTrigger: { trigger: card, start: 'top 94%', once: true } });
+      tl.fromTo(media, { clipPath: 'inset(100% 0% 0% 0% round 14px)' }, { clipPath: 'inset(0% 0% 0% 0% round 14px)', duration: 1.1, ease: 'expo.inOut', delay: (i % 2) * .1 })
+        .fromTo(img, { scale: 1.35 }, { scale: 1.001, duration: 1.8, ease: 'expo.out' }, '<.2')
+        .fromTo(body, { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 1 }, '<.3');
+    });
+  }
+  const cards = $$('.work .card');
+  revealCards(cards);
+
+  // Subtle 3D tilt + inner parallax on hover
+  if (finePointer) {
+    cards.forEach(card => {
+      const link = $('.card__link', card), img = $('.card__media img', card);
+      const rx = gsap.quickTo(link, 'rotationX', { duration: .8, ease: 'power3' });
+      const ry = gsap.quickTo(link, 'rotationY', { duration: .8, ease: 'power3' });
+      const ix = gsap.quickTo(img, 'xPercent', { duration: 1, ease: 'power3' });
+      const iy = gsap.quickTo(img, 'yPercent', { duration: 1, ease: 'power3' });
+      gsap.set(link, { transformPerspective: 1200 });
+      card.addEventListener('mousemove', e => {
+        const r = card.getBoundingClientRect();
+        const nx = (e.clientX - r.left) / r.width - .5, ny = (e.clientY - r.top) / r.height - .5;
+        ry(nx * 5); rx(-ny * 5); ix(-nx * 3); iy(-ny * 3);
+      });
+      card.addEventListener('mouseleave', () => { rx(0); ry(0); ix(0); iy(0); });
+    });
+  }
+
+  initFilters(gsap);
+  initServices(gsap);
+
+  /* ---------------- Floating hover previews ---------------- */
+  function floatPreview(rows, preview) {
+    if (!finePointer || !preview) return;
+    const img = $('img', preview);
+    const xTo = gsap.quickTo(preview, 'x', { duration: .7, ease: 'power3' });
+    const yTo = gsap.quickTo(preview, 'y', { duration: .7, ease: 'power3' });
+    const rTo = gsap.quickTo(preview, 'rotation', { duration: .9, ease: 'power3' });
+    let px = 0;
+    rows.forEach(row => {
+      if (!row.dataset.img) return;
+      row.addEventListener('mouseenter', () => {
+        if (row.classList.contains('is-open')) return;
+        img.src = row.dataset.img;
+        if (gsap.getProperty(preview, 'opacity') < .05) gsap.set(preview, { x: mouse.x + 30, y: mouse.y - preview.offsetHeight / 2, rotation: 0 });
+        gsap.to(preview, { opacity: 1, scale: 1, duration: .6, ease: 'expo.out', overwrite: 'auto' });
+      });
+      row.addEventListener('mouseleave', () => gsap.to(preview, { opacity: 0, scale: .6, duration: .5, ease: 'power3.out', overwrite: 'auto' }));
+      row.addEventListener('mousemove', e => {
+        if (row.classList.contains('is-open')) { gsap.to(preview, { opacity: 0, scale: .6, duration: .3, overwrite: 'auto' }); return; }
+        xTo(e.clientX + 30); yTo(e.clientY - preview.offsetHeight / 2);
+        rTo(gsap.utils.clamp(-12, 12, (e.clientX - px) * .8)); px = e.clientX;
+      });
+    });
+  }
+  floatPreview($$('.svc__item'), $('.services .float-preview'));
+  floatPreview($$('.xp__row'), $('.experience .float-preview'));
+
+  /* ---------------- Experience: expanding dark card ---------------- */
+  gsap.fromTo('.experience__bg',
+    { clipPath: 'inset(0% 5% 0% 5% round 48px)' },
+    { clipPath: 'inset(0% 0% 0% 0% round 0px)', ease: 'none',
+      scrollTrigger: { trigger: '.experience', start: 'top 95%', end: 'top 15%', scrub: true } });
+
+  /* ---------------- Contact ---------------- */
+  gsap.fromTo('.contact__blobs', { scale: .7, opacity: 0 }, { scale: 1, opacity: .9, ease: 'none',
+    scrollTrigger: { trigger: '.contact', start: 'top bottom', end: 'top 30%', scrub: true } });
+
+  /* ---------------- Project view ---------------- */
+  initProjectView(gsap);
+
+  // Keep layout-dependent things right
+  let rT;
+  window.addEventListener('resize', () => {
+    clearTimeout(rT);
+    rT = setTimeout(() => { fitName(); moveGlider(); ScrollTrigger.refresh(); }, 150);
+  });
+
+  /* =========================================================
+     Shared modules (work with or without GSAP)
+     ========================================================= */
+  function initAnchors() {
+    document.addEventListener('click', e => {
+      const a = e.target.closest('a[href^="#"]');
+      if (!a) return;
+      const href = a.getAttribute('href');
+      if (href.startsWith('#work/')) return; // handled by project view
+      const target = href === '#top' || href === '#' ? 0 : $(href);
+      if (target === null) return;
+      e.preventDefault();
+      if (root.classList.contains('menu-open')) setMenu(false);
+      if (document.querySelector('.pv.is-open')) { closeProject(() => scrollToTarget(target)); return; }
+      scrollToTarget(target);
+    });
+  }
+  function scrollToTarget(target) {
+    if (lenis) lenis.scrollTo(target, { duration: 1.6, offset: 0, easing: t => 1 - Math.pow(1 - t, 4) });
+    else if (target === 0) window.scrollTo({ top: 0, behavior: reduced ? 'auto' : 'smooth' });
+    else target.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth' });
+  }
+
+  function initFilters(g) {
+    if (!filters) return;
+    const all = $$('.work .card');
+    let busy = false;
+    $$('.filters__btn', filters).forEach(btn => {
+      btn.addEventListener('click', () => {
+        if (busy || btn.classList.contains('is-active')) return;
+        $$('.filters__btn', filters).forEach(b => { b.classList.toggle('is-active', b === btn); b.setAttribute('aria-selected', String(b === btn)); });
+        moveGlider();
+        const f = btn.dataset.filter;
+        const show = c => f === 'all' || c.dataset.cat === f;
+        if (!g) { all.forEach(c => c.classList.toggle('is-hidden', !show(c))); return; }
+        busy = true;
+        const visible = all.filter(c => !c.classList.contains('is-hidden'));
+        g.to(visible, { opacity: 0, y: 30, scale: .97, duration: .35, stagger: .03, ease: 'power2.in', onComplete: () => {
+          all.forEach(c => c.classList.toggle('is-hidden', !show(c)));
+          const next = all.filter(show);
+          g.set(next.map(c => $('.card__media', c)), { clipPath: 'inset(0% 0% 0% 0% round 14px)' });
+          g.set(next.map(c => $('.card__body', c)), { opacity: 1, y: 0 });
+          g.fromTo(next, { opacity: 0, y: 60, scale: .97 }, { opacity: 1, y: 0, scale: 1, duration: 1, stagger: .07, ease: 'expo.out',
+            onComplete: () => { busy = false; } });
+          window.ScrollTrigger && window.ScrollTrigger.refresh();
+        } });
+      });
+    });
+  }
+
+  function initServices(g) {
+    $$('.svc__item').forEach(item => {
+      const head = $('.svc__head', item), panel = $('.svc__panel', item);
+      head.addEventListener('click', () => {
+        const open = !item.classList.contains('is-open');
+        $$('.svc__item.is-open').forEach(o => { if (o !== item) toggle(o, false); });
+        toggle(item, open);
+      });
+      function toggle(it, open) {
+        const p = $('.svc__panel', it), h = $('.svc__head', it);
+        it.classList.toggle('is-open', open);
+        h.setAttribute('aria-expanded', String(open));
+        if (!g) { p.style.height = open ? 'auto' : '0px'; return; }
+        const img = $('img', p);
+        if (open) {
+          g.fromTo(p, { height: 0 }, { height: 'auto', duration: .9, ease: 'expo.out', onComplete: () => window.ScrollTrigger.refresh() });
+          g.fromTo(img, { opacity: 0, y: 40, rotation: 10, scale: .85 }, { opacity: 1, y: 0, rotation: 3, scale: 1, duration: 1.1, delay: .1, ease: 'expo.out' });
+          g.fromTo($$('p, .tags li', p), { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: .8, stagger: .04, delay: .1 });
+        } else {
+          g.to(p, { height: 0, duration: .6, ease: 'expo.inOut', onComplete: () => window.ScrollTrigger.refresh() });
+        }
+      }
+    });
+  }
+
+  /* ---------------- Project view ---------------- */
+  function initProjectView(g) {
+    const pv = $('.pv');
+    document.addEventListener('click', e => {
+      const link = e.target.closest('a[href^="#work/"]');
+      if (!link) return;
+      e.preventDefault();
+      const id = link.getAttribute('href').split('/')[1];
+      if (!PROJECTS[id]) return;
+      history.pushState({ pv: id }, '', '#work/' + id);
+      pvFromClick = true;
+      openProject(id);
+    });
+    $('.pv__back').addEventListener('click', () => {
+      if (pvFromClick && history.state && history.state.pv) history.back();
+      else { history.replaceState(null, '', location.pathname + '#work'); closeProject(); }
+    });
+    window.addEventListener('popstate', () => routeFromHash(false));
+    document.addEventListener('keydown', e => { if (e.key === 'Escape' && pvOpen) $('.pv__back').click(); });
+    // Parallax on the big image inside the view
+    $('.pv__scroll').addEventListener('scroll', e => {
+      const hero = $('.pv__hero img', pv);
+      if (!hero || reduced) return;
+      const y = e.target.scrollTop;
+      hero.style.transform = `translateY(${Math.max(-40, y * -0.04)}px) scale(1.12)`;
+    }, { passive: true });
+    if (!g) routeFromHash(true);
+  }
+
+  function routeFromHash(initial) {
+    const m = location.hash.match(/^#work\/([\w-]+)/);
+    if (m && PROJECTS[m[1]]) { if (initial) pvFromClick = false; openProject(m[1]); }
+    else if (pvOpen) closeProject();
+  }
+
+  function renderProject(id) {
+    const p = PROJECTS[id];
+    const idx = ORDER.indexOf(id);
+    const more = [ORDER[(idx + 1) % ORDER.length], ORDER[(idx + 2) % ORDER.length]];
+    const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
+    const links = p.links.map(([l, h], i) => `<a href="${h}" target="_blank" rel="noopener" class="btn ${i ? 'btn--ghost' : 'btn--dark'}" data-magnetic><span>${esc(l)}</span> <i class="arrow">↗</i></a>`).join('');
+    const titleWords = p.title.split(' ').map(w => `<span class="w"><span>${esc(w)}</span></span>`).join(' ');
+    const gallery = p.gallery ? `<div class="pv__gallery">${p.gallery.map(src => `<img src="${src}" alt="${esc(p.title)} screen" loading="lazy">`).join('')}</div>` : '';
+    const moreCards = more.map(mid => {
+      const q = PROJECTS[mid];
+      return `<article class="card"><a href="#work/${mid}" class="card__link" data-cursor="View">
+        <div class="card__media"><span class="chip chip--float">${esc(q.chips[0])}</span><img src="${q.img}" alt="${esc(q.title)}" loading="lazy"></div>
+        <div class="card__body"><h3 class="card__title">${esc(q.title)} <span>${esc(q.kicker.replace('/', '· '))}</span></h3></div></a></article>`;
+    }).join('');
+    return `
+      <div class="pv__head">
+        <div>
+          <div class="pv__chips">${p.chips.map(c => `<span class="chip">${esc(c)}</span>`).join('')}</div>
+          <h2 class="pv__title" id="pv-title">${titleWords} <small>${esc(p.kicker)}</small></h2>
+          <p class="pv__lead">${esc(p.lead)}</p>
+          <div class="pv__actions">${links}<a href="#contact" class="btn btn--ghost"><span>Work with me</span></a></div>
+        </div>
+        <dl class="pv__meta">${p.meta.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>
+      </div>
+      <div class="pv__hero"><img src="${p.img}" alt="${esc(p.title)} preview"></div>
+      <div class="pv__body">
+        <h3>/Highlights</h3>
+        <ul class="pv__list">${p.highlights.map((h, i) => `<li><span>${String(i + 1).padStart(2, '0')}</span>${esc(h)}</li>`).join('')}</ul>
+      </div>
+      ${gallery}
+      <div class="pv__more">
+        <div class="section__head section__head--center"><h3 class="section__title">/More Work</h3></div>
+        <div class="work__grid">${moreCards}</div>
+        <div class="pv__cta">
+          <span class="pill pill--status"><span class="dot"></span><span>Available for work</span></span>
+          <h3>Have a project in mind?</h3>
+          <a href="mailto:mwtsfn@gmail.com" class="btn btn--dark btn--lg"><span>Email me</span> <i class="arrow">↗</i></a>
+        </div>
+      </div>`;
+  }
+
+  function openProject(id) {
+    const pv = $('.pv'), content = $('.pv__content'), scroller = $('.pv__scroll');
+    const g = motion ? window.gsap : null;
+    const fill = () => {
+      content.innerHTML = renderProject(id);
+      scroller.scrollTop = 0;
+      pv.classList.add('is-open');
+      pv.setAttribute('aria-hidden', 'false');
+      document.title = PROJECTS[id].title + ' | Miftahul Islam Tashfin';
+    };
+    if (!pvOpen) savedScroll = window.scrollY;
+    pvOpen = true;
+    if (lenis) lenis.stop();
+    root.style.overflow = 'hidden';
+    if (!g) { fill(); $('.pv').focus(); return; }
+    const curtain = $('.curtain');
+    g.timeline()
+      .set(curtain, { yPercent: 100 })
+      .to(curtain, { yPercent: 0, duration: .7, ease: 'expo.inOut' })
+      .add(() => {
+        fill();
+        g.set($$('.pv__title .w > span', content), { yPercent: 110 });
+        g.set($$('.pv__chips .chip, .pv__lead, .pv__actions > *, .pv__meta > div, .pv__title small', content), { opacity: 0, y: 24 });
+        g.set($('.pv__hero', content), { clipPath: 'inset(30% 8% 0% 8% round 26px)', opacity: 0 });
+        g.timeline({ delay: .45 })
+          .to($$('.pv__title .w > span', content), { yPercent: 0, duration: 1.2, stagger: .06 })
+          .to($$('.pv__chips .chip, .pv__lead, .pv__actions > *, .pv__meta > div, .pv__title small', content), { opacity: 1, y: 0, duration: 1, stagger: .05 }, '<.1')
+          .to($('.pv__hero', content), { clipPath: 'inset(0% 0% 0% 0% round 26px)', opacity: 1, duration: 1.5, ease: 'expo.inOut' }, '<.1')
+          .add(() => $('.pv').focus({ preventScroll: true }));
+        bindMagnetic($$('[data-magnetic]', content));
+      })
+      .to(curtain, { yPercent: -100, duration: .8, ease: 'expo.inOut' });
+  }
+
+  function closeProject(after) {
+    const pv = $('.pv');
+    const g = motion ? window.gsap : null;
+    const done = () => {
+      pv.classList.remove('is-open');
+      pv.setAttribute('aria-hidden', 'true');
+      root.style.overflow = '';
+      document.title = 'Miftahul Islam Tashfin | Full-Stack Web Developer';
+      window.scrollTo(0, savedScroll);
+      if (lenis) { lenis.scrollTo(savedScroll, { immediate: true }); lenis.start(); }
+      pvOpen = false;
+      if (typeof after === 'function') after();
+    };
+    if (!g) { done(); return; }
+    const curtain = $('.curtain');
+    g.timeline()
+      .set(curtain, { yPercent: 100 })
+      .to(curtain, { yPercent: 0, duration: .65, ease: 'expo.inOut' })
+      .add(done)
+      .to(curtain, { yPercent: -100, duration: .8, ease: 'expo.inOut' });
+  }
+})();

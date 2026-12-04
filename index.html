@@ -1,616 +1,434 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Miftahul Islam Tashfin — Software Engineer &amp; Full-Stack Developer</title>
-    <meta name="description" content="Portfolio of Miftahul Islam Tashfin, Software Engineering undergraduate specializing in Full-Stack Web Systems, Mobile Applications, and Distributed Cloud Architectures.">
-    
-    <!-- Open Graph -->
-    <meta property="og:title" content="Miftahul Islam Tashfin — Software Engineer">
-    <meta property="og:description" content="Engineering high-performance web systems, mobile apps, and robust backend architectures.">
-    <meta property="og:type" content="website">
-    <meta property="og:url" content="https://tashfinn.github.io/">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Miftahul Islam Tashfin | Full-Stack Web Developer</title>
+  <meta name="description" content="Miftahul Islam Tashfin is a full-stack web developer from Dhaka, Bangladesh, building websites, online stores and web apps for clients in Bangladesh and Dubai. Open to full-time, freelance and remote work.">
+  <meta name="theme-color" content="#f3f2ee">
 
-    <!-- Favicon -->
-    <link rel="icon" href="assets/TashfinProfileCropped.jpg" type="image/jpeg">
+  <meta property="og:title" content="Miftahul Islam Tashfin | Full-Stack Web Developer">
+  <meta property="og:description" content="Websites, online stores, web apps and AI-powered tools. Open to full-time, freelance and remote work.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://tashfinn.github.io/">
+  <meta property="og:image" content="https://tashfinn.github.io/assets/img/work/vaporhub.jpg">
 
-    <!-- Google Fonts: Outfit (Headings) & Plus Jakarta Sans (Body) -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400;1,700&display=swap" rel="stylesheet">
-    
-    <!-- Phosphor Icons -->
-    <script src="https://unpkg.com/@phosphor-icons/web"></script>
-    
-    <!-- Stylesheet -->
-    <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&family=Manrope:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+  <link rel="preload" as="image" href="assets/img/portrait.webp">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script>document.documentElement.classList.add('js');</script>
 </head>
 <body>
 
-    <!-- Floating Glass Navbar -->
-    <header class="navbar">
-        <nav class="nav-content">
-            <a href="#" class="nav-logo">Tashfin<span>.</span></a>
+  <!-- ============ Preloader ============ -->
+  <div class="preloader" aria-hidden="true">
+    <div class="preloader__inner">
+      <div class="preloader__name"><span>Miftahul Islam Tashfin</span></div>
+      <div class="preloader__row">
+        <span class="preloader__label">Full-Stack Web Developer</span>
+        <span class="preloader__count"><span data-count>0</span>%</span>
+      </div>
+      <div class="preloader__bar"><span></span></div>
+    </div>
+  </div>
 
-            <ul class="nav-links" id="nav-links">
-                <li><a href="#about">About</a></li>
-                <li><a href="#projects">Projects</a></li>
-                <li><a href="#services">Services</a></li>
-                <li><a href="#experience">Roadmap</a></li>
-                <li><a href="#contact">Contact</a></li>
-            </ul>
+  <!-- ============ Cursor ============ -->
+  <div class="cursor" aria-hidden="true">
+    <div class="cursor__dot"></div>
+    <div class="cursor__ring"><span class="cursor__label">View</span></div>
+  </div>
+  <div class="grain" aria-hidden="true"></div>
 
-            <div class="nav-right-actions">
-                <div class="status-indicator-pill">
-                    <span class="beacon-dot"></span>
-                    <span>Available for hire</span>
-                </div>
-                <a href="assets/Miftahul_Islam_Tashfin_Resume.pdf" target="_blank" class="btn-nav-resume">
-                    Resume ↗
-                </a>
-                <button id="mobile-menu-btn" class="mobile-menu-btn" aria-label="Toggle navigation menu">
-                    <i class="ph ph-list"></i>
-                </button>
-            </div>
-        </nav>
-    </header>
+  <!-- ============ Nav ============ -->
+  <header class="nav">
+    <div class="nav__inner">
+      <a href="#contact" class="pill pill--status" data-magnetic>
+        <span class="dot"></span><span>Available for work</span>
+      </a>
+      <nav class="nav__links" aria-label="Main">
+        <a href="#work" class="nav__link"><span data-roll>Work</span><sup>(09)</sup></a>
+        <a href="#services" class="nav__link"><span data-roll>Services</span><sup>(04)</sup></a>
+        <a href="#experience" class="nav__link"><span data-roll>Experience</span><sup>(04)</sup></a>
+        <a href="#contact" class="nav__link"><span data-roll>Contact</span></a>
+      </nav>
+      <div class="nav__right">
+        <a href="assets/Miftahul_Islam_Tashfin_Resume.pdf" target="_blank" rel="noopener" class="nav__link nav__resume"><span data-roll>Resume</span></a>
+        <a href="#contact" class="btn btn--dark btn--sm" data-magnetic><span data-roll>Let's talk</span> <i class="arrow">↗</i></a>
+        <button class="nav__burger" aria-label="Open menu" aria-expanded="false"><span></span><span></span></button>
+      </div>
+    </div>
+  </header>
 
-    <main>
-        <!-- Hero Section Bento Grid -->
-        <section id="about" class="hero">
-            <div class="container">
-                <div class="hero-bento-grid">
-                    <!-- Bento Card 1: Main Introduction -->
-                    <div class="bento-card hero-main-card reveal">
-                        <div>
-                            <div class="hero-greetings">
-                                <span>👋</span>
-                                <span>Software Engineer &amp; Full-Stack Developer</span>
-                            </div>
-                            <h1 class="hero-main-title">
-                                <span class="gradient-text">Hey, I'm</span> <span class="emerald-text">Miftahul Islam Tashfin.</span>
-                            </h1>
-                            <p class="hero-main-desc">
-                                4th-year Software Engineering Undergraduate at East West University &amp; Creative Secretary at EWU Computer Programming Club. I specialize in building distributed backend architectures, high-performance web systems, and mobile apps.
-                            </p>
-                        </div>
+  <div class="menu" aria-hidden="true">
+    <nav class="menu__links">
+      <a href="#work"><span>Work</span><sup>09</sup></a>
+      <a href="#services"><span>Services</span><sup>04</sup></a>
+      <a href="#experience"><span>Experience</span><sup>04</sup></a>
+      <a href="#contact"><span>Contact</span></a>
+      <a href="assets/Miftahul_Islam_Tashfin_Resume.pdf" target="_blank" rel="noopener"><span>Resume</span><sup>PDF</sup></a>
+    </nav>
+    <p class="menu__foot">mwtsfn@gmail.com</p>
+  </div>
 
-                        <div class="hero-actions-row">
-                            <a href="#contact" class="btn-primary-glow">
-                                <span>Get In Touch</span>
-                                <i class="ph ph-arrow-up-right"></i>
-                            </a>
-                            <a href="assets/Miftahul_Islam_Tashfin_Resume.pdf" target="_blank" class="btn-secondary-ghost">
-                                <span>View Resume</span>
-                                <i class="ph ph-file-pdf"></i>
-                            </a>
+  <main>
+    <!-- ============ Hero ============ -->
+    <section class="hero" id="top">
+      <div class="hero__stage">
+        <h1 class="hero__name" aria-label="Miftahul Islam Tashfin">
+          <span class="hero__line hero__line--outline" data-fit data-split>Miftahul Islam</span>
+          <span class="hero__line hero__line--solid" data-fit data-split>Tashfin</span>
+        </h1>
 
-                            <div class="social-pill-group">
-                                <a href="https://github.com/tashfinn" target="_blank" class="social-pill-btn" aria-label="GitHub">
-                                    <i class="ph ph-github-logo"></i>
-                                </a>
-                                <a href="https://www.linkedin.com/in/tashfinn/" target="_blank" class="social-pill-btn" aria-label="LinkedIn">
-                                    <i class="ph ph-linkedin-logo"></i>
-                                </a>
-                                <a href="https://www.facebook.com/FinnX5/" target="_blank" class="social-pill-btn" aria-label="Facebook">
-                                    <i class="ph ph-facebook-logo"></i>
-                                </a>
-                                <a href="https://www.instagram.com/m_tashfin/" target="_blank" class="social-pill-btn" aria-label="Instagram">
-                                    <i class="ph ph-instagram-logo"></i>
-                                </a>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Bento Card 2: Clean Animated Portrait Frame -->
-                    <div class="bento-card hero-portrait-card reveal" id="hero-portrait-card">
-                        <div class="portrait-glow-aura" aria-hidden="true"></div>
-                        <div class="portrait-photo-wrapper" id="portrait-photo-wrapper">
-                            <div class="portrait-shimmer-sweep" aria-hidden="true"></div>
-                            <img src="assets/TashfinV.jpg" alt="Miftahul Islam Tashfin" loading="eager" class="portrait-img">
-                        </div>
-                    </div>
-
-                    <!-- Bento Row 3: Metrics & Stats -->
-                    <div class="hero-stats-row reveal">
-                        <div class="bento-card stat-bento-card">
-                            <div class="stat-number">4th</div>
-                            <div class="stat-label">Year Software Engineering Undergrad</div>
-                        </div>
-                        <div class="bento-card stat-bento-card">
-                            <div class="stat-number">20+</div>
-                            <div class="stat-label">Projects &amp; Architectures Built</div>
-                        </div>
-                        <div class="bento-card stat-bento-card">
-                            <div class="stat-number">3+</div>
-                            <div class="stat-label">Leadership &amp; Technical Roles</div>
-                        </div>
-                        <div class="bento-card stat-bento-card">
-                            <div class="stat-number">100%</div>
-                            <div class="stat-label">Clean Code &amp; Dedicated Delivery</div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- Infinite Tech Stack Marquee -->
-        <section class="marquee-section" aria-label="Technologies">
-            <div class="marquee-track">
-                <span class="marquee-item"><i class="ph-fill ph-code"></i> React.js</span>
-                <span class="marquee-separator">•</span>
-                <span class="marquee-item"><i class="ph-fill ph-lightning"></i> Next.js</span>
-                <span class="marquee-separator">•</span>
-                <span class="marquee-item"><i class="ph-fill ph-browsers"></i> Node.js &amp; Express</span>
-                <span class="marquee-separator">•</span>
-                <span class="marquee-item"><i class="ph-fill ph-device-mobile"></i> Flutter &amp; Dart</span>
-                <span class="marquee-separator">•</span>
-                <span class="marquee-item"><i class="ph-fill ph-database"></i> PostgreSQL &amp; Neon DB</span>
-                <span class="marquee-separator">•</span>
-                <span class="marquee-item"><i class="ph-fill ph-database"></i> MySQL &amp; MongoDB</span>
-                <span class="marquee-separator">•</span>
-                <span class="marquee-item"><i class="ph-fill ph-cube"></i> Docker &amp; CI/CD</span>
-                <span class="marquee-separator">•</span>
-                <span class="marquee-item"><i class="ph-fill ph-git-branch"></i> Git &amp; GitHub</span>
-                <span class="marquee-separator">•</span>
-                <span class="marquee-item"><i class="ph-fill ph-paint-brush"></i> Tailwind CSS</span>
-                <span class="marquee-separator">•</span>
-                <span class="marquee-item"><i class="ph-fill ph-plugs"></i> RESTful APIs</span>
-                <span class="marquee-separator">•</span>
-                <span class="marquee-item"><i class="ph-fill ph-broadcast"></i> WebSockets</span>
-                <span class="marquee-separator">•</span>
-                <span class="marquee-item"><i class="ph-fill ph-figma-logo"></i> Figma Design Systems</span>
-                <span class="marquee-separator">•</span>
-                <!-- Duplicate set for seamless loop -->
-                <span class="marquee-item"><i class="ph-fill ph-code"></i> React.js</span>
-                <span class="marquee-separator">•</span>
-                <span class="marquee-item"><i class="ph-fill ph-lightning"></i> Next.js</span>
-                <span class="marquee-separator">•</span>
-                <span class="marquee-item"><i class="ph-fill ph-browsers"></i> Node.js &amp; Express</span>
-                <span class="marquee-separator">•</span>
-                <span class="marquee-item"><i class="ph-fill ph-device-mobile"></i> Flutter &amp; Dart</span>
-                <span class="marquee-separator">•</span>
-                <span class="marquee-item"><i class="ph-fill ph-database"></i> PostgreSQL &amp; Neon DB</span>
-                <span class="marquee-separator">•</span>
-                <span class="marquee-item"><i class="ph-fill ph-database"></i> MySQL &amp; MongoDB</span>
-                <span class="marquee-separator">•</span>
-                <span class="marquee-item"><i class="ph-fill ph-cube"></i> Docker &amp; CI/CD</span>
-                <span class="marquee-separator">•</span>
-                <span class="marquee-item"><i class="ph-fill ph-git-branch"></i> Git &amp; GitHub</span>
-                <span class="marquee-separator">•</span>
-                <span class="marquee-item"><i class="ph-fill ph-paint-brush"></i> Tailwind CSS</span>
-                <span class="marquee-separator">•</span>
-                <span class="marquee-item"><i class="ph-fill ph-plugs"></i> RESTful APIs</span>
-                <span class="marquee-separator">•</span>
-                <span class="marquee-item"><i class="ph-fill ph-broadcast"></i> WebSockets</span>
-                <span class="marquee-separator">•</span>
-                <span class="marquee-item"><i class="ph-fill ph-figma-logo"></i> Figma Design Systems</span>
-                <span class="marquee-separator">•</span>
-            </div>
-        </section>
-
-        <!-- Featured Projects Bento Showcase -->
-        <section id="projects" class="section">
-            <div class="container">
-                <div class="section-header reveal">
-                    <span class="section-badge"><i class="ph ph-folder-open"></i> PORTFOLIO WORK</span>
-                    <h2 class="section-title">Featured Projects</h2>
-                    <p class="section-subtitle">Real-world applications spanning AI-augmented browser engines, collaborative university platforms, and full-stack software.</p>
-                </div>
-
-                <div class="projects-controls reveal">
-                    <div class="filter-pills">
-                        <button class="filter-btn active" data-filter="all">All Projects</button>
-                        <button class="filter-btn" data-filter="fullstack">Full-Stack</button>
-                        <button class="filter-btn" data-filter="mobile-systems">Mobile / Systems</button>
-                    </div>
-                    <a href="https://github.com/tashfinn?tab=repositories" target="_blank" class="github-all-link">
-                        <span>Explore All Repositories on GitHub</span>
-                        <i class="ph ph-arrow-up-right"></i>
-                    </a>
-                </div>
-
-                <div class="projects-bento-grid">
-                    <!-- Project 1: DarkSight (Wide Featured Bento Card) -->
-                    <div class="bento-card project-bento-card featured-wide reveal" data-category="mobile-systems">
-                        <a href="https://github.com/tashfinn/darksight" target="_blank" style="text-decoration:none; color:inherit; display:flex; flex-direction:column; height:100%;">
-                            <div class="project-thumb-preview">
-                                <span class="project-badge-tag">⭐ Capstone / AI &amp; AdBlock</span>
-                                <i class="ph ph-shield-check main-icon"></i>
-                            </div>
-                            <div class="project-info-block">
-                                <div class="project-title-row">
-                                    <h3 class="project-title">DarkSight Engine</h3>
-                                    <i class="ph ph-arrow-up-right project-arrow-icon"></i>
-                                </div>
-                                <p class="project-desc-text">
-                                    An intelligent Chrome extension combining local AI (DeepSeek-R1 &amp; Qwen2.5-VL via Ollama / Puter.js) with Declarative Net Request filtering to expose manipulative dark patterns and block malicious popunders.
-                                </p>
-                            </div>
-                            <div class="project-tech-tags">
-                                <span class="tech-tag-pill">JavaScript</span>
-                                <span class="tech-tag-pill">Local LLM / Vision</span>
-                                <span class="tech-tag-pill">Manifest V3</span>
-                                <span class="tech-tag-pill">uBlock DNR</span>
-                                <span class="tech-tag-pill">AI Privacy</span>
-                            </div>
-                        </a>
-                    </div>
-
-                    <!-- Project 2: EWU ConnectED -->
-                    <div class="bento-card project-bento-card reveal" data-category="fullstack">
-                        <a href="https://github.com/tashfinn/ewu-connected" target="_blank" style="text-decoration:none; color:inherit; display:flex; flex-direction:column; height:100%;">
-                            <div class="project-thumb-preview">
-                                <span class="project-badge-tag">Academic Portal</span>
-                                <i class="ph ph-users-three main-icon"></i>
-                            </div>
-                            <div class="project-info-block">
-                                <div class="project-title-row">
-                                    <h3 class="project-title">EWU ConnectED</h3>
-                                    <i class="ph ph-arrow-up-right project-arrow-icon"></i>
-                                </div>
-                                <p class="project-desc-text">
-                                    University student platform built to facilitate academic resource sharing, discussion feeds, and peer study collaboration.
-                                </p>
-                            </div>
-                            <div class="project-tech-tags">
-                                <span class="tech-tag-pill">React</span>
-                                <span class="tech-tag-pill">Node.js</span>
-                                <span class="tech-tag-pill">Express</span>
-                                <span class="tech-tag-pill">MongoDB</span>
-                            </div>
-                        </a>
-                    </div>
-
-                    <!-- Project 3: MindQuery -->
-                    <div class="bento-card project-bento-card reveal" data-category="fullstack">
-                        <a href="https://github.com/tashfinn/mindquery" target="_blank" style="text-decoration:none; color:inherit; display:flex; flex-direction:column; height:100%;">
-                            <div class="project-thumb-preview">
-                                <span class="project-badge-tag">Edge Serverless</span>
-                                <i class="ph ph-brain main-icon"></i>
-                            </div>
-                            <div class="project-info-block">
-                                <div class="project-title-row">
-                                    <h3 class="project-title">MindQuery</h3>
-                                    <i class="ph ph-arrow-up-right project-arrow-icon"></i>
-                                </div>
-                                <p class="project-desc-text">
-                                    Interactive quiz and knowledge verification platform deployed on Vercel Edge compute with Neon serverless PostgreSQL.
-                                </p>
-                            </div>
-                            <div class="project-tech-tags">
-                                <span class="tech-tag-pill">Next.js</span>
-                                <span class="tech-tag-pill">PostgreSQL</span>
-                                <span class="tech-tag-pill">Neon DB</span>
-                                <span class="tech-tag-pill">Vercel Edge</span>
-                            </div>
-                        </a>
-                    </div>
-
-                    <!-- Project 4: Lumiere Storefront -->
-                    <div class="bento-card project-bento-card reveal" data-category="fullstack">
-                        <a href="https://github.com/tashfinn/Lumiere" target="_blank" style="text-decoration:none; color:inherit; display:flex; flex-direction:column; height:100%;">
-                            <div class="project-thumb-preview">
-                                <span class="project-badge-tag">E-Commerce</span>
-                                <i class="ph ph-shopping-bag main-icon"></i>
-                            </div>
-                            <div class="project-info-block">
-                                <div class="project-title-row">
-                                    <h3 class="project-title">Lumiere Storefront</h3>
-                                    <i class="ph ph-arrow-up-right project-arrow-icon"></i>
-                                </div>
-                                <p class="project-desc-text">
-                                    Luxury fragrance online storefront featuring reactive cart state management, product filtering, and smooth dark aesthetics.
-                                </p>
-                            </div>
-                            <div class="project-tech-tags">
-                                <span class="tech-tag-pill">React</span>
-                                <span class="tech-tag-pill">Tailwind CSS</span>
-                                <span class="tech-tag-pill">Cart State</span>
-                                <span class="tech-tag-pill">REST APIs</span>
-                            </div>
-                        </a>
-                    </div>
-
-                    <!-- Project 5: Utsho Mobile App -->
-                    <div class="bento-card project-bento-card reveal" data-category="mobile-systems">
-                        <a href="https://github.com/tashfinn/Utsho-App" target="_blank" style="text-decoration:none; color:inherit; display:flex; flex-direction:column; height:100%;">
-                            <div class="project-thumb-preview">
-                                <span class="project-badge-tag">Mobile / Flutter</span>
-                                <i class="ph ph-device-mobile main-icon"></i>
-                            </div>
-                            <div class="project-info-block">
-                                <div class="project-title-row">
-                                    <h3 class="project-title">Utsho Mobile App</h3>
-                                    <i class="ph ph-arrow-up-right project-arrow-icon"></i>
-                                </div>
-                                <p class="project-desc-text">
-                                    Comprehensive mobile coaching management app delivering real-time exam schedules, student grading, and parent communications.
-                                </p>
-                            </div>
-                            <div class="project-tech-tags">
-                                <span class="tech-tag-pill">Flutter</span>
-                                <span class="tech-tag-pill">Android SDK</span>
-                                <span class="tech-tag-pill">Cloud DB</span>
-                                <span class="tech-tag-pill">Management</span>
-                            </div>
-                        </a>
-                    </div>
-
-                    <!-- Project 6: TicTacToe Online -->
-                    <div class="bento-card project-bento-card reveal" data-category="fullstack">
-                        <a href="https://github.com/tashfinn/TicTacToe-Online" target="_blank" style="text-decoration:none; color:inherit; display:flex; flex-direction:column; height:100%;">
-                            <div class="project-thumb-preview">
-                                <span class="project-badge-tag">Real-Time Sockets</span>
-                                <i class="ph ph-game-controller main-icon"></i>
-                            </div>
-                            <div class="project-info-block">
-                                <div class="project-title-row">
-                                    <h3 class="project-title">TicTacToe Online</h3>
-                                    <i class="ph ph-arrow-up-right project-arrow-icon"></i>
-                                </div>
-                                <p class="project-desc-text">
-                                    Synchronized multiplayer game running across browser web clients and desktop Java Swing clients over low-latency WebSockets.
-                                </p>
-                            </div>
-                            <div class="project-tech-tags">
-                                <span class="tech-tag-pill">WebSockets</span>
-                                <span class="tech-tag-pill">Java</span>
-                                <span class="tech-tag-pill">Real-Time</span>
-                                <span class="tech-tag-pill">Multiplayer</span>
-                            </div>
-                        </a>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- Services & Capabilities Bento Grid -->
-        <section id="services" class="section">
-            <div class="container">
-                <div class="section-header reveal">
-                    <span class="section-badge"><i class="ph ph-sparkle"></i> CAPABILITIES</span>
-                    <h2 class="section-title">Services &amp; Technical Capabilities</h2>
-                    <p class="section-subtitle">Delivering robust technical solutions across the entire product lifecycle from system design to high-throughput deployment.</p>
-                </div>
-
-                <div class="services-bento-grid">
-                    <!-- Service 1 -->
-                    <div class="bento-card service-bento-card reveal">
-                        <div class="service-icon-wrap"><i class="ph ph-code"></i></div>
-                        <h3 class="service-title">Full-Stack Web Development</h3>
-                        <p class="service-desc">
-                            Engineering resilient, high-speed web platforms with reactive frontend components, scalable Node.js/Express backends, secure token authentication, and robust RESTful API endpoints.
-                        </p>
-                        <div class="service-pills">
-                            <span class="service-pill-item">React.js</span>
-                            <span class="service-pill-item">Next.js</span>
-                            <span class="service-pill-item">Node.js</span>
-                            <span class="service-pill-item">Express</span>
-                            <span class="service-pill-item">REST APIs</span>
-                            <span class="service-pill-item">WebSockets</span>
-                        </div>
-                    </div>
-
-                    <!-- Service 2 -->
-                    <div class="bento-card service-bento-card reveal">
-                        <div class="service-icon-wrap"><i class="ph ph-device-mobile"></i></div>
-                        <h3 class="service-title">Mobile Application Engineering</h3>
-                        <p class="service-desc">
-                            Building fluid cross-platform native iOS &amp; Android applications focusing on 60fps animations, local offline database caching, state synchronisation, and device APIs.
-                        </p>
-                        <div class="service-pills">
-                            <span class="service-pill-item">Flutter</span>
-                            <span class="service-pill-item">Dart</span>
-                            <span class="service-pill-item">Android Studio</span>
-                            <span class="service-pill-item">Firebase</span>
-                            <span class="service-pill-item">Riverpod</span>
-                        </div>
-                    </div>
-
-                    <!-- Service 3 -->
-                    <div class="bento-card service-bento-card reveal">
-                        <div class="service-icon-wrap"><i class="ph ph-database"></i></div>
-                        <h3 class="service-title">Database Architecture &amp; Cloud</h3>
-                        <p class="service-desc">
-                            Designing schema-optimized relational and document models, query indexing pipelines, automated Docker containers, and serverless edge databases.
-                        </p>
-                        <div class="service-pills">
-                            <span class="service-pill-item">PostgreSQL</span>
-                            <span class="service-pill-item">Neon DB</span>
-                            <span class="service-pill-item">MySQL</span>
-                            <span class="service-pill-item">MongoDB</span>
-                            <span class="service-pill-item">Docker</span>
-                            <span class="service-pill-item">Vercel</span>
-                        </div>
-                    </div>
-
-                    <!-- Service 4 -->
-                    <div class="bento-card service-bento-card reveal">
-                        <div class="service-icon-wrap"><i class="ph ph-paint-brush"></i></div>
-                        <h3 class="service-title">UI/UX Architecture &amp; Creative Direction</h3>
-                        <p class="service-desc">
-                            Directing brand aesthetics, component design systems, micro-interactions, responsive prototypes, and accessible user experiences for modern products.
-                        </p>
-                        <div class="service-pills">
-                            <span class="service-pill-item">Figma</span>
-                            <span class="service-pill-item">Design Systems</span>
-                            <span class="service-pill-item">Motion UI</span>
-                            <span class="service-pill-item">Responsive Web</span>
-                            <span class="service-pill-item">Brand Identity</span>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- Experience Roadmap Bento Grid -->
-        <section id="experience" class="section">
-            <div class="container">
-                <div class="section-header reveal">
-                    <span class="section-badge"><i class="ph ph-briefcase"></i> CAREER PATH</span>
-                    <h2 class="section-title">Experience &amp; Leadership</h2>
-                    <p class="section-subtitle">Leadership initiatives, technical administration, and software development history.</p>
-                </div>
-
-                <div class="experience-bento-grid reveal">
-                    <!-- Role 1 -->
-                    <div class="bento-card exp-bento-row">
-                        <div class="exp-org-badge">
-                            <div class="exp-org-name">EWU Computer Programming Club</div>
-                            <div class="exp-org-place">East West University</div>
-                        </div>
-                        <div>
-                            <div class="exp-role-title">Creative Secretary &bull; Executive Board</div>
-                            <p class="exp-role-desc">Directing creative direction, digital branding, and technical media production for inter-university programming contests, hackathons, and developer bootcamps.</p>
-                        </div>
-                        <div class="exp-timeline-date">Oct 2025 &ndash; Present</div>
-                    </div>
-
-                    <!-- Role 2 -->
-                    <div class="bento-card exp-bento-row">
-                        <div class="exp-org-badge">
-                            <div class="exp-org-name">Utsho Academic &amp; Exam Care</div>
-                            <div class="exp-org-place">Dhaka, Bangladesh</div>
-                        </div>
-                        <div>
-                            <div class="exp-role-title">E-Learning &amp; Tech Coordinator</div>
-                            <p class="exp-role-desc">Managing hosting architecture, student mobile apps, and digital examination infrastructure for institutional learning systems.</p>
-                        </div>
-                        <div class="exp-timeline-date">Oct 2025 &ndash; Present</div>
-                    </div>
-
-                    <!-- Role 3 -->
-                    <div class="bento-card exp-bento-row">
-                        <div class="exp-org-badge">
-                            <div class="exp-org-name">EWU Computer Programming Club</div>
-                            <div class="exp-org-place">East West University</div>
-                        </div>
-                        <div>
-                            <div class="exp-role-title">Sub-Executive &bull; Workshop Mentor</div>
-                            <p class="exp-role-desc">Organized technical logistics, coordinated competitive programming workshops, and mentored junior students in data structures and software engineering.</p>
-                        </div>
-                        <div class="exp-timeline-date">May 2024 &ndash; Oct 2025</div>
-                    </div>
-
-                    <!-- Role 4 -->
-                    <div class="bento-card exp-bento-row">
-                        <div class="exp-org-badge">
-                            <div class="exp-org-name">East West University</div>
-                            <div class="exp-org-place">Dhaka, Bangladesh</div>
-                        </div>
-                        <div>
-                            <div class="exp-role-title">B.Sc. in Software Engineering &bull; Senior Undergrad</div>
-                            <p class="exp-role-desc">Advanced coursework in Distributed Systems, Artificial Intelligence, Database Management, and Software Architecture.</p>
-                        </div>
-                        <div class="exp-timeline-date">2021 &ndash; Present</div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- Contact Bento Section -->
-        <section id="contact" class="section">
-            <div class="container">
-                <div class="section-header reveal">
-                    <span class="section-badge"><i class="ph ph-chat-circle"></i> GET IN TOUCH</span>
-                    <h2 class="section-title">Let's Build Something Exceptional</h2>
-                    <p class="section-subtitle">Whether you're looking for an ambitious software engineer, have a technical project to discuss, or want to collaborate—feel free to reach out directly.</p>
-                </div>
-
-                <div class="contact-bento-grid">
-                    <!-- Quick Channels Bento Column -->
-                    <div class="contact-quick-col reveal">
-                        <!-- Email Card with 1-Click Copy -->
-                        <div class="bento-card contact-info-card" id="copy-email-card" data-email="mwtsfn@gmail.com">
-                            <div class="contact-info-icon"><i class="ph-fill ph-envelope-simple"></i></div>
-                            <div class="contact-info-details">
-                                <span class="contact-info-label">Direct Email</span>
-                                <span class="contact-info-val">mwtsfn@gmail.com</span>
-                            </div>
-                            <span class="copy-status-badge" id="copy-status-badge">Copy</span>
-                        </div>
-
-                        <!-- WhatsApp Card -->
-                        <a href="https://wa.me/8801731955291" target="_blank" class="bento-card contact-info-card">
-                            <div class="contact-info-icon" style="color: #25D366; background: rgba(37, 211, 102, 0.1); border-color: rgba(37, 211, 102, 0.25);">
-                                <i class="ph-fill ph-whatsapp-logo"></i>
-                            </div>
-                            <div class="contact-info-details">
-                                <span class="contact-info-label">WhatsApp Chat</span>
-                                <span class="contact-info-val">+880 1731 955291</span>
-                            </div>
-                            <i class="ph ph-arrow-up-right" style="margin-left: auto; color: var(--text-muted);"></i>
-                        </a>
-
-                        <!-- Location Card with Live Clock -->
-                        <div class="bento-card contact-info-card">
-                            <div class="contact-info-icon"><i class="ph-fill ph-map-pin"></i></div>
-                            <div class="contact-info-details">
-                                <span class="contact-info-label">Location &amp; Local Time</span>
-                                <span class="contact-info-val">Dhaka, Bangladesh</span>
-                            </div>
-                            <span class="copy-status-badge" id="contact-clock-badge">GMT+6</span>
-                        </div>
-                    </div>
-
-                    <!-- Contact Form Card -->
-                    <div class="bento-card contact-form-card reveal">
-                        <h3 class="contact-form-title">Send a Direct Message</h3>
-                        <p class="contact-form-subtitle">Fill in the form below and I'll get back to you within 24 hours.</p>
-
-                        <form action="https://formspree.io/f/xvznezrw" method="POST" class="contact-form" id="contact-form">
-                            <div class="form-row">
-                                <div class="form-group">
-                                    <label for="name">Your Name</label>
-                                    <input type="text" id="name" name="name" placeholder="John Doe" required>
-                                </div>
-                                <div class="form-group">
-                                    <label for="email">Your Email</label>
-                                    <input type="email" id="email" name="email" placeholder="john@example.com" required>
-                                </div>
-                            </div>
-                            <div class="form-group">
-                                <label for="subject">Subject</label>
-                                <input type="text" id="subject" name="subject" placeholder="Project Inquiry / Job Opportunity" required>
-                            </div>
-                            <div class="form-group">
-                                <label for="message">Message</label>
-                                <textarea id="message" name="message" rows="4" placeholder="Tell me about your project, timeline, or requirements..." required></textarea>
-                            </div>
-                            <button type="submit" class="btn-form-submit">
-                                <span>Send Message</span>
-                                <i class="ph ph-paper-plane-tilt"></i>
-                            </button>
-                        </form>
-                    </div>
-                </div>
-            </div>
-        </section>
-    </main>
-
-    <!-- Footer -->
-    <footer class="footer-wrap">
-        <div class="container">
-            <div class="footer-inner">
-                <div>
-                    &copy; <span id="current-year"></span> Miftahul Islam Tashfin. Crafted with precision &amp; elegance.
-                </div>
-                <div class="footer-links">
-                    <a href="#about">About</a>
-                    <a href="#projects">Projects</a>
-                    <a href="#services">Services</a>
-                    <a href="#experience">Roadmap</a>
-                    <a href="assets/Miftahul_Islam_Tashfin_Resume.pdf" target="_blank">Resume ↗</a>
-                    <a href="https://github.com/tashfinn" target="_blank">GitHub</a>
-                    <a href="https://www.linkedin.com/in/tashfinn/" target="_blank">LinkedIn</a>
-                </div>
-            </div>
+        <div class="hero__portrait" data-spotlight>
+          <img class="hero__img hero__img--mono" src="assets/img/portrait.webp" alt="Portrait of Miftahul Islam Tashfin" width="1122" height="1402">
+          <img class="hero__img hero__img--color" src="assets/img/portrait.webp" alt="" aria-hidden="true" width="1122" height="1402">
         </div>
-    </footer>
 
-    <!-- Scripts -->
-    <script src="assets/js/main.js"></script>
+        <div class="hero__intro">
+          <p class="eyebrow" data-hero-fade><span class="dot"></span> Based in Dhaka, working worldwide</p>
+          <h2 class="hero__role" data-hero-fade>Full-Stack Web Developer</h2>
+          <p class="hero__desc" data-hero-fade>I build fast, modern websites, online stores and web apps for clients in Bangladesh and Dubai, and ship AI-powered tools on the Chrome Web Store and VS Code Marketplace.</p>
+          <div class="hero__cta" data-hero-fade>
+            <a href="#contact" class="btn btn--dark" data-magnetic><span data-roll>Let's collaborate</span> <i class="arrow">↗</i></a>
+            <a href="#work" class="btn btn--ghost" data-magnetic><span data-roll>See my work</span></a>
+          </div>
+        </div>
+
+        <ul class="hero__social">
+          <li><a class="pill" href="https://github.com/tashfinn" target="_blank" rel="noopener" data-magnetic>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.4c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.53-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.56-.29-5.25-1.28-5.25-5.68 0-1.26.45-2.28 1.19-3.08-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.8 1.19 1.82 1.19 3.08 0 4.41-2.7 5.38-5.26 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z"/></svg>
+            <span>GitHub</span></a></li>
+          <li><a class="pill" href="https://www.linkedin.com/in/tashfinn/" target="_blank" rel="noopener" data-magnetic>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13ZM7.12 20.45H3.56V9h3.56v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0Z"/></svg>
+            <span>LinkedIn</span></a></li>
+          <li><a class="pill" href="https://www.instagram.com/m_tashfin/" target="_blank" rel="noopener" data-magnetic>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.16c3.2 0 3.58.01 4.85.07 3.25.15 4.77 1.69 4.92 4.92.06 1.27.07 1.65.07 4.85s-.01 3.58-.07 4.85c-.15 3.23-1.66 4.77-4.92 4.92-1.27.06-1.65.07-4.85.07s-3.58-.01-4.85-.07c-3.26-.15-4.77-1.7-4.92-4.92C2.17 15.58 2.16 15.2 2.16 12s.01-3.58.07-4.85C2.38 3.92 3.9 2.38 7.15 2.23 8.42 2.17 8.8 2.16 12 2.16ZM12 0C8.74 0 8.33.01 7.05.07 2.7.27.27 2.69.07 7.05.01 8.33 0 8.74 0 12s.01 3.67.07 4.95c.2 4.36 2.62 6.78 6.98 6.98C8.33 23.99 8.74 24 12 24s3.67-.01 4.95-.07c4.35-.2 6.78-2.62 6.98-6.98.06-1.28.07-1.69.07-4.95s-.01-3.67-.07-4.95c-.2-4.35-2.62-6.78-6.98-6.98C15.67.01 15.26 0 12 0Zm0 5.84a6.16 6.16 0 1 0 0 12.32 6.16 6.16 0 0 0 0-12.32ZM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8Zm6.4-11.85a1.44 1.44 0 1 0 0 2.88 1.44 1.44 0 0 0 0-2.88Z"/></svg>
+            <span>Instagram</span></a></li>
+          <li><a class="pill" href="https://www.facebook.com/FinnX5/" target="_blank" rel="noopener" data-magnetic>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M24 12.07C24 5.41 18.63 0 12 0S0 5.4 0 12.07C0 18.1 4.39 23.1 10.13 24v-8.44H7.08v-3.49h3.04V9.41c0-3.02 1.8-4.7 4.54-4.7 1.31 0 2.68.24 2.68.24v2.97h-1.5c-1.5 0-1.96.93-1.96 1.89v2.26h3.32l-.53 3.5h-2.8V24C19.62 23.1 24 18.1 24 12.07Z"/></svg>
+            <span>Facebook</span></a></li>
+          <li><a class="pill" href="assets/Miftahul_Islam_Tashfin_Resume.pdf" target="_blank" rel="noopener" data-magnetic>
+            <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M12 18v-6M9 15l3 3 3-3"/></svg>
+            <span>Resume</span></a></li>
+        </ul>
+
+        <div class="hero__scroll" aria-hidden="true"><span>Scroll</span><i></i></div>
+      </div>
+    </section>
+
+    <div class="content">
+      <!-- ============ Marquee ============ -->
+      <div class="marquee" aria-hidden="true">
+        <div class="marquee__track">
+          <span>Next.js</span><b>✦</b><span>React</span><b>✦</b><span>TypeScript</span><b>✦</b><span>Node.js</span><b>✦</b><span>WordPress</span><b>✦</b><span>WooCommerce</span><b>✦</b><span>Tailwind CSS</span><b>✦</b><span>MongoDB</span><b>✦</b><span>PostgreSQL</span><b>✦</b><span>FastAPI</span><b>✦</b><span>LLM APIs</span><b>✦</b>
+        </div>
+      </div>
+
+      <!-- ============ About ============ -->
+      <section class="about section" id="about">
+        <div class="container">
+          <div class="section__head">
+            <span class="watermark" aria-hidden="true">About</span>
+            <h2 class="section__title" data-split-title>/About</h2>
+          </div>
+          <p class="about__statement" data-words>
+            I'm Tashfin, a full-stack developer who turns ideas into fast, good-looking products. From WooCommerce shops in Dubai to custom React and Next.js platforms in Dhaka, I take a project from the first sketch to a live site, and I love building AI tools that make the web a little more honest.
+          </p>
+          <div class="about__grid">
+            <div class="stat" data-reveal>
+              <span class="stat__num"><span data-counter="4">4</span></span>
+              <span class="stat__label">Client launches in Bangladesh and Dubai</span>
+            </div>
+            <div class="stat" data-reveal>
+              <span class="stat__num"><span data-counter="2">2</span></span>
+              <span class="stat__label">Published extensions on the Chrome Web Store and VS Code Marketplace</span>
+            </div>
+            <div class="stat" data-reveal>
+              <span class="stat__num"><span data-counter="9">9</span></span>
+              <span class="stat__label">Featured projects, from storefronts to real-time games</span>
+            </div>
+            <div class="stat stat--text" data-reveal>
+              <span class="stat__num">B.Sc.</span>
+              <span class="stat__label">Computer Science &amp; Engineering, East West University, 2022 – 2026</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ Work ============ -->
+      <section class="work section" id="work">
+        <div class="container">
+          <div class="section__head section__head--center">
+            <span class="watermark" aria-hidden="true">Portfolio</span>
+            <h2 class="section__title" data-split-title>/Selected Work</h2>
+          </div>
+
+          <div class="work__bar" data-reveal>
+            <div class="filters" role="tablist" aria-label="Filter projects">
+              <span class="filters__glider" aria-hidden="true"></span>
+              <button class="filters__btn is-active" data-filter="all" role="tab" aria-selected="true">All <sup>9</sup></button>
+              <button class="filters__btn" data-filter="client" role="tab" aria-selected="false">Client work <sup>4</sup></button>
+              <button class="filters__btn" data-filter="product" role="tab" aria-selected="false">Products <sup>2</sup></button>
+              <button class="filters__btn" data-filter="app" role="tab" aria-selected="false">Web apps <sup>3</sup></button>
+            </div>
+            <a href="https://github.com/tashfinn?tab=repositories" target="_blank" rel="noopener" class="pill" data-magnetic><span data-roll>View all on GitHub</span> <i class="arrow">↗</i></a>
+          </div>
+
+          <div class="work__grid">
+            <article class="card" data-id="vaporhub" data-cat="client">
+              <a href="#work/vaporhub" class="card__link" data-cursor="View">
+                <div class="card__media"><span class="chip chip--float">Client · Dubai</span><img src="assets/img/work/vaporhub.jpg" alt="Vapor Hub online store homepage" loading="lazy"></div>
+                <div class="card__body">
+                  <h3 class="card__title">Vapor Hub <span>· Online store for a Dubai retailer</span></h3>
+                  <ul class="tags"><li>WordPress</li><li>WooCommerce</li><li>PHP</li></ul>
+                </div>
+              </a>
+            </article>
+            <article class="card" data-id="tonmoy" data-cat="client">
+              <a href="#work/tonmoy" class="card__link" data-cursor="View">
+                <div class="card__media"><span class="chip chip--float">Client</span><img src="assets/img/work/tonmoy.jpg" alt="Tonmoy Photography portfolio homepage" loading="lazy"></div>
+                <div class="card__body">
+                  <h3 class="card__title">Tonmoy Photography <span>· Cinematic photo portfolio</span></h3>
+                  <ul class="tags"><li>Next.js</li><li>Framer Motion</li><li>Cloudinary</li></ul>
+                </div>
+              </a>
+            </article>
+            <article class="card" data-id="aaro" data-cat="client">
+              <a href="#work/aaro" class="card__link" data-cursor="View">
+                <div class="card__media"><span class="chip chip--float">Client · Bangladesh</span><img src="assets/img/work/aaro.jpg" alt="AARO lifestyle store homepage" loading="lazy"></div>
+                <div class="card__body">
+                  <h3 class="card__title">AARO <span>· Lifestyle store with admin panel</span></h3>
+                  <ul class="tags"><li>React</li><li>TypeScript</li><li>FastAPI</li><li>MongoDB</li></ul>
+                </div>
+              </a>
+            </article>
+            <article class="card" data-id="lumiere" data-cat="client">
+              <a href="#work/lumiere" class="card__link" data-cursor="View">
+                <div class="card__media"><span class="chip chip--float">Client</span><img src="assets/img/work/lumiere.jpg" alt="Lumiere skincare store banner" loading="lazy"></div>
+                <div class="card__body">
+                  <h3 class="card__title">Lumiere <span>· Full-stack e-commerce platform</span></h3>
+                  <ul class="tags"><li>Next.js</li><li>Express</li><li>MongoDB</li></ul>
+                </div>
+              </a>
+            </article>
+            <article class="card" data-id="darksight" data-cat="product">
+              <a href="#work/darksight" class="card__link" data-cursor="View">
+                <div class="card__media"><span class="chip chip--float">Chrome Web Store</span><img src="assets/img/work/darksight.jpg" alt="DarkSight extension popup" loading="lazy"></div>
+                <div class="card__body">
+                  <h3 class="card__title">DarkSight <span>· AI dark-pattern detector</span></h3>
+                  <ul class="tags"><li>JavaScript</li><li>Manifest V3</li><li>LLMs</li></ul>
+                </div>
+              </a>
+            </article>
+            <article class="card" data-id="codementor" data-cat="product">
+              <a href="#work/codementor" class="card__link" data-cursor="View">
+                <div class="card__media"><span class="chip chip--float">VS Code Marketplace</span><img src="assets/img/work/codementor.jpg" alt="CodeMentor panel inside VS Code" loading="lazy"></div>
+                <div class="card__body">
+                  <h3 class="card__title">CodeMentor <span>· Socratic AI coding tutor</span></h3>
+                  <ul class="tags"><li>TypeScript</li><li>VS Code API</li><li>LLM API</li></ul>
+                </div>
+              </a>
+            </article>
+            <article class="card" data-id="ewu" data-cat="app">
+              <a href="#work/ewu" class="card__link" data-cursor="View">
+                <div class="card__media"><span class="chip chip--float">Web app</span><img src="assets/img/work/ewu.jpg" alt="EWU ConnectED sign-in page" loading="lazy"></div>
+                <div class="card__body">
+                  <h3 class="card__title">EWU ConnectED <span>· University community platform</span></h3>
+                  <ul class="tags"><li>React</li><li>Node.js</li><li>MongoDB</li></ul>
+                </div>
+              </a>
+            </article>
+            <article class="card" data-id="tictactoe" data-cat="app">
+              <a href="#work/tictactoe" class="card__link" data-cursor="View">
+                <div class="card__media"><span class="chip chip--float">Web app</span><img src="assets/img/work/tictactoe.jpg" alt="TicTacToe Online lobby" loading="lazy"></div>
+                <div class="card__body">
+                  <h3 class="card__title">TicTacToe Online <span>· Real-time multiplayer</span></h3>
+                  <ul class="tags"><li>Node.js</li><li>WebSockets</li><li>Java</li></ul>
+                </div>
+              </a>
+            </article>
+            <article class="card" data-id="mindquery" data-cat="app">
+              <a href="#work/mindquery" class="card__link" data-cursor="View">
+                <div class="card__media"><span class="chip chip--float">Web app</span><img src="assets/img/work/mindquery.jpg" alt="MindQuery quiz start screen" loading="lazy"></div>
+                <div class="card__body">
+                  <h3 class="card__title">MindQuery <span>· Serverless quiz with leaderboard</span></h3>
+                  <ul class="tags"><li>JavaScript</li><li>PostgreSQL</li><li>Vercel</li></ul>
+                </div>
+              </a>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ Services ============ -->
+      <section class="services section" id="services">
+        <div class="container">
+          <div class="section__head">
+            <span class="watermark" aria-hidden="true">Services</span>
+            <h2 class="section__title" data-split-title>/Services</h2>
+          </div>
+
+          <ul class="svc">
+            <li class="svc__item" data-img="assets/img/work/tonmoy.jpg">
+              <button class="svc__head" aria-expanded="false">
+                <span class="svc__no">01</span>
+                <span class="svc__title" data-roll>Websites &amp; Portfolios</span>
+                <span class="svc__icon" aria-hidden="true"></span>
+              </button>
+              <div class="svc__panel"><div class="svc__panel-inner">
+                <p>Fast, responsive websites for businesses, creatives and personal brands, designed to feel premium on every screen and easy for you to update.</p>
+                <ul class="tags tags--light"><li>Next.js</li><li>React</li><li>Tailwind CSS</li><li>Framer Motion</li></ul>
+                <img src="assets/img/work/tonmoy.jpg" alt="" loading="lazy">
+              </div></div>
+            </li>
+            <li class="svc__item" data-img="assets/img/work/vaporhub.jpg">
+              <button class="svc__head" aria-expanded="false">
+                <span class="svc__no">02</span>
+                <span class="svc__title" data-roll>E-commerce &amp; WooCommerce</span>
+                <span class="svc__icon" aria-hidden="true"></span>
+              </button>
+              <div class="svc__panel"><div class="svc__panel-inner">
+                <p>Online stores with product catalogs, carts, checkout, coupons and an admin back office, on WordPress and WooCommerce or a fully custom stack.</p>
+                <ul class="tags tags--light"><li>WordPress</li><li>WooCommerce</li><li>Custom themes</li><li>Payments</li></ul>
+                <img src="assets/img/work/vaporhub.jpg" alt="" loading="lazy">
+              </div></div>
+            </li>
+            <li class="svc__item" data-img="assets/img/work/aaro.jpg">
+              <button class="svc__head" aria-expanded="false">
+                <span class="svc__no">03</span>
+                <span class="svc__title" data-roll>Full-Stack Web Apps</span>
+                <span class="svc__icon" aria-hidden="true"></span>
+              </button>
+              <div class="svc__panel"><div class="svc__panel-inner">
+                <p>Custom web apps with sign-in, dashboards, APIs and databases: React and Next.js on the front, Node.js, Express or FastAPI behind, deployed and ready to grow.</p>
+                <ul class="tags tags--light"><li>TypeScript</li><li>Node.js</li><li>FastAPI</li><li>MongoDB</li><li>PostgreSQL</li></ul>
+                <img src="assets/img/work/aaro.jpg" alt="" loading="lazy">
+              </div></div>
+            </li>
+            <li class="svc__item" data-img="assets/img/work/darksight.jpg">
+              <button class="svc__head" aria-expanded="false">
+                <span class="svc__no">04</span>
+                <span class="svc__title" data-roll>AI Tools &amp; Extensions</span>
+                <span class="svc__icon" aria-hidden="true"></span>
+              </button>
+              <div class="svc__panel"><div class="svc__panel-inner">
+                <p>Chrome and VS Code extensions powered by LLM APIs or local models, from idea to a published listing on the store.</p>
+                <ul class="tags tags--light"><li>Chrome Extensions</li><li>VS Code API</li><li>LLM APIs</li><li>Ollama</li></ul>
+                <img src="assets/img/work/darksight.jpg" alt="" loading="lazy">
+              </div></div>
+            </li>
+          </ul>
+        </div>
+        <div class="float-preview" aria-hidden="true"><img src="" alt=""></div>
+      </section>
+
+      <!-- ============ Experience (dark) ============ -->
+      <section class="experience section" id="experience">
+        <div class="experience__bg" aria-hidden="true"></div>
+        <div class="container">
+          <div class="section__head section__head--split">
+            <span class="watermark" aria-hidden="true">Experience</span>
+            <h2 class="section__title" data-split-title>/Experience</h2>
+            <p class="section__aside" data-reveal>Freelancing since 2026 · Leading since 2024</p>
+          </div>
+
+          <ul class="xp">
+            <li class="xp__row" data-reveal data-img="assets/img/work/vaporhub.jpg">
+              <div class="xp__main"><h3>Freelance Web Developer</h3><p>Self-employed · Remote</p></div>
+              <p class="xp__note">Vapor Hub (Dubai), AARO, Lumiere and Tonmoy Photography: stores, portfolios and admin dashboards, built end to end.</p>
+              <span class="xp__date">2026 – Now</span>
+            </li>
+            <li class="xp__row" data-reveal>
+              <div class="xp__main"><h3>Creative Secretary</h3><p>EWU Computer Programming Club</p></div>
+              <p class="xp__note">Led creative direction for the club's tech events, workshops and programming contests.</p>
+              <span class="xp__date">Oct 2025 – Sep 2026</span>
+            </li>
+            <li class="xp__row" data-reveal>
+              <div class="xp__main"><h3>E-Learning Coordinator</h3><p>Utsho Academic &amp; Exam Care</p></div>
+              <p class="xp__note">Ran the e-learning platform and online exams, including hosting and setup, so students could study without downtime.</p>
+              <span class="xp__date">Oct 2025 – Apr 2026</span>
+            </li>
+            <li class="xp__row" data-reveal>
+              <div class="xp__main"><h3>Sub-Executive</h3><p>EWU Computer Programming Club</p></div>
+              <p class="xp__note">Helped organise club events, including the EWU CSE Fest.</p>
+              <span class="xp__date">May 2024 – Oct 2025</span>
+            </li>
+          </ul>
+
+          <div class="edu" data-reveal>
+            <span class="edu__label">Education</span>
+            <div class="edu__main"><h3>B.Sc. in Computer Science &amp; Engineering</h3><p>East West University, Dhaka</p></div>
+            <span class="xp__date">2022 – 2026</span>
+          </div>
+
+          <div class="stack">
+            <h3 class="stack__title" data-reveal>/Toolkit</h3>
+            <div class="stack__grid">
+              <div class="stack__col" data-reveal><h4>Languages</h4><p>JavaScript, TypeScript, Python, Java, C/C++, PHP, SQL</p></div>
+              <div class="stack__col" data-reveal><h4>Frontend</h4><p>React, Next.js, Tailwind CSS, Framer Motion, HTML, CSS</p></div>
+              <div class="stack__col" data-reveal><h4>Backend</h4><p>Node.js, Express, FastAPI, REST APIs, WebSockets</p></div>
+              <div class="stack__col" data-reveal><h4>Data &amp; CMS</h4><p>MongoDB, PostgreSQL, MySQL, Firebase, WordPress, WooCommerce</p></div>
+              <div class="stack__col" data-reveal><h4>AI</h4><p>LLM API integration, Ollama, Claude Code, Codex, Antigravity</p></div>
+              <div class="stack__col" data-reveal><h4>Tools</h4><p>Git, GitHub, Vercel, Cloudinary, Linux, Figma</p></div>
+            </div>
+          </div>
+        </div>
+        <div class="float-preview float-preview--dark" aria-hidden="true"><img src="" alt=""></div>
+      </section>
+
+      <!-- ============ Contact ============ -->
+      <section class="contact" id="contact">
+        <div class="contact__blobs" aria-hidden="true"><i></i><i></i><i></i></div>
+        <div class="contact__inner">
+          <a href="mailto:mwtsfn@gmail.com" class="pill pill--status" data-reveal><span class="dot"></span><span>Open to full-time, freelance &amp; remote work</span></a>
+          <h2 class="contact__title" data-split-title>Have a project in mind?</h2>
+          <p class="contact__desc" data-reveal>Whether it's a new store, a product idea or a full-time role, I'd love to hear about it. Let's build something fast, clear and memorable together.</p>
+          <div class="contact__actions" data-reveal>
+            <a href="mailto:mwtsfn@gmail.com" class="btn btn--dark btn--lg" data-magnetic><span data-roll>Email me</span> <i class="arrow">↗</i></a>
+            <button class="btn btn--ghost btn--lg copy-email" data-email="mwtsfn@gmail.com" data-magnetic><span class="copy-email__text" data-roll>mwtsfn@gmail.com</span> <i class="copy-email__icon" aria-hidden="true">⧉</i></button>
+          </div>
+          <ul class="contact__social" data-reveal>
+            <li><a class="pill pill--me" href="#top" data-magnetic><img src="assets/img/portrait.webp" alt=""><span>Tashfin</span></a></li>
+            <li><a class="pill" href="https://github.com/tashfinn" target="_blank" rel="noopener" data-magnetic><span data-roll>GitHub</span></a></li>
+            <li><a class="pill" href="https://www.linkedin.com/in/tashfinn/" target="_blank" rel="noopener" data-magnetic><span data-roll>LinkedIn</span></a></li>
+            <li><a class="pill" href="https://wa.me/8801731955291" target="_blank" rel="noopener" data-magnetic><span data-roll>WhatsApp</span></a></li>
+            <li><a class="pill" href="https://www.instagram.com/m_tashfin/" target="_blank" rel="noopener" data-magnetic><span data-roll>Instagram</span></a></li>
+            <li><a class="pill" href="https://www.facebook.com/FinnX5/" target="_blank" rel="noopener" data-magnetic><span data-roll>Facebook</span></a></li>
+          </ul>
+        </div>
+        <div class="contact__marquee" aria-hidden="true">
+          <div class="contact__track"><span>Let's work together</span><b>✦</b><span>Let's work together</span><b>✦</b><span>Let's work together</span><b>✦</b></div>
+        </div>
+      </section>
+
+      <footer class="footer">
+        <span>© <span data-year>2026</span> Miftahul Islam Tashfin</span>
+        <span class="footer__time">Dhaka <span data-clock>--:--</span></span>
+        <a href="#top" class="footer__top"><span data-roll>Back to top</span> ↑</a>
+      </footer>
+    </div>
+  </main>
+
+  <!-- ============ Project view ============ -->
+  <div class="curtain" aria-hidden="true"></div>
+  <div class="pv" tabindex="-1" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="pv-title">
+    <div class="pv__scroll">
+      <div class="pv__top">
+        <button class="pill pv__back" data-magnetic><span aria-hidden="true">←</span> <span data-roll>Back</span></button>
+        <a href="#contact" class="pill pill--status pv__status"><span class="dot"></span><span>Available for work</span></a>
+      </div>
+      <div class="pv__content"></div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/ScrollTrigger.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.3.30/dist/lenis.min.js"></script>
+  <script src="assets/js/main.js"></script>
 </body>
 </html>

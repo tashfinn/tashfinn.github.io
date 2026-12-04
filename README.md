@@ -1,42 +1,38 @@
-# Miftahul Islam Tashfin - Personal Portfolio Website
+# Miftahul Islam Tashfin · Portfolio
 
-Welcome to the source code of my personal portfolio website, hosted live at [tashfinn.github.io](https://tashfinn.github.io).
+Source of my personal portfolio, live at [tashfinn.github.io](https://tashfinn.github.io).
 
-## 🎨 Overview
+Full-stack web developer from Dhaka, Bangladesh, building websites, online stores, web apps and AI-powered tools. Open to full-time, freelance and remote work.
 
-This is a blazing-fast, ultra-modern portfolio website built completely from scratch using **Vanilla HTML, CSS, and JavaScript**. By avoiding heavy frameworks, the site achieves instant loading times and complete control over every pixel of the design.
+## What's inside
 
-### Key Features
-- **Premium Dual-Theme Design:** Features a deep charcoal Dark Mode and a crisp, clean Light Mode, easily toggled via the navbar. The preference is saved locally using `localStorage`.
-- **Custom Glassmorphism:** Sleek, semi-transparent frosted glass elements used for the project and experience cards.
-- **Dynamic Scroll Animations:** Implemented custom Intersection Observers in JavaScript to trigger smooth `fade-in-up` animations as you scroll down the page.
-- **Persistent Glowing Background:** CSS-animated gradient orbs float smoothly in the background, anchored to the viewport.
-- **Fully Responsive Layout:** Optimized for mobile phones, tablets, and massive desktop displays using CSS Grid and Flexbox.
+- **Static site, no build step:** plain HTML, CSS and JavaScript, hosted on GitHub Pages.
+- **Motion:** [GSAP](https://gsap.com) with ScrollTrigger for the preloader, letter reveals, scroll-scrubbed effects and page transitions, and [Lenis](https://lenis.darkroom.engineering) for smooth scrolling.
+- **Interactions:** colour spotlight on the portrait, magnetic buttons, custom cursor, filterable work grid, expanding services, hover previews and full project pages.
+- **Accessible fallbacks:** the page stays fully readable without JavaScript, and motion switches off for visitors who prefer reduced motion.
+- **Responsive:** tuned for phones, tablets and large desktops.
 
-## 🛠 Tech Stack
+## Structure
 
-- **Structure:** HTML5 (Semantic Structure)
-- **Styling:** CSS3 (CSS Variables, Flexbox, Grid, Keyframes)
-- **Interactivity:** Vanilla JavaScript (ES6+)
-- **Icons:** [Phosphor Icons](https://phosphoricons.com/)
-- **Typography:** Google Fonts (`Inter` & `Outfit`)
+```
+index.html            page markup
+assets/css/style.css  styles
+assets/js/main.js     interactions and project data
+assets/img/           portrait, project covers and favicon
+resume.html           printable resume (source of the PDF)
+```
 
-## 🚀 Running Locally
+## Run locally
 
-Because this project uses vanilla web technologies, there are no dependencies to install or complex build steps.
+```bash
+git clone https://github.com/tashfinn/tashfinn.github.io.git
+cd tashfinn.github.io
+python -m http.server 8000
+```
 
-1. Clone the repository:
-   ```bash
-   git clone https://github.com/tashfinn/tashfinn.github.io.git
-   ```
-2. Simply open `index.html` in any modern web browser to view the site instantly.
+Then open http://localhost:8000.
 
-## 📫 Connect with Me
+## Contact
 
-- **LinkedIn:** [Miftahul Islam Tashfin](https://www.linkedin.com/in/tashfinn/)
-- **Email:** [mwtsfn@gmail.com](mailto:mwtsfn@gmail.com)
-
----
-
-*Designed and engineered with passion.*
-
+- LinkedIn: [tashfinn](https://www.linkedin.com/in/tashfinn/)
+- Email: [mwtsfn@gmail.com](mailto:mwtsfn@gmail.com)
