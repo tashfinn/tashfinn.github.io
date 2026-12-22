@@ -49,7 +49,7 @@
       title: 'Lumiere', kicker: '/Client project', chips: ['Client', 'E-commerce'],
       lead: 'A full-stack e-commerce platform built for a client, with a modern storefront (search, filters, offers, cart and checkout) and a complete admin back office.',
       meta: [['Role', 'Full-stack development'], ['Stack', 'Next.js, Tailwind CSS, Express, MongoDB'], ['Type', 'Storefront + admin']],
-      links: [['GitHub', 'https://github.com/tashfinn/Lumiere']],
+      links: [['Visit lumiereog.com', 'https://www.lumiereog.com/'], ['GitHub', 'https://github.com/tashfinn/Lumiere']],
       highlights: ['Next.js storefront with search, filters and offers', 'Cart and checkout flow', 'Express and MongoDB API', 'Admin dashboard to run products, offers and orders'],
       img: 'assets/img/work/lumiere.jpg'
     },
