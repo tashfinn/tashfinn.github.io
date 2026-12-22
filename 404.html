@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Page not found · Tashfin</title>
+  <meta name="robots" content="noindex">
+  <script>
+    // Older links to /portfolio-v1/... now live under /portfolio-v2/...
+    if (location.pathname.indexOf('/portfolio-v1/') === 0) location.replace(location.pathname.replace('/portfolio-v1/', '/portfolio-v2/') + location.search + location.hash);
+  </script>
+  <style>body { min-height: 100vh; margin: 0; display: grid; place-content: center; text-align: center; font-family: system-ui, sans-serif; background: #f0efeb; color: #161616; } a { color: inherit; }</style>
+</head>
+<body><h1>Page not found</h1><p><a href="/">Go to the homepage</a></p></body>
+</html>
