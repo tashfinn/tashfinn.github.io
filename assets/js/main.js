@@ -275,14 +275,14 @@
   const cursor = $('.cursor');
   if (finePointer && cursor) {
     root.classList.add('has-cursor');
-    const dot = $('.cursor__dot'), ring = $('.cursor__ring'), label = $('.cursor__label');
-    // The dot sits exactly on the pointer (no easing) so clicks land where you aim;
-    // only the ring trails a little behind for the soft follow effect.
-    const rx = gsap.quickTo(ring, 'x', { duration: .16, ease: 'power2.out' }), ry = gsap.quickTo(ring, 'y', { duration: .16, ease: 'power2.out' });
+    const ring = $('.cursor__ring'), label = $('.cursor__label');
+    // The dot is a native CSS cursor (see style.css), so the system moves it with no delay.
+    // The ring is placed straight on the pointer, with no easing.
+    cursor.classList.add('is-hidden');
     window.addEventListener('pointermove', e => {
       if (e.pointerType && e.pointerType !== 'mouse') return;
-      dot.style.transform = `translate3d(${e.clientX}px, ${e.clientY}px, 0)`;
-      rx(e.clientX); ry(e.clientY);
+      ring.style.transform = `translate3d(${e.clientX}px, ${e.clientY}px, 0)`;
+      cursor.classList.remove('is-hidden');
       const t = e.target;
       const view = t.closest && t.closest('[data-cursor]');
       const link = t.closest && t.closest('a, button, [data-spotlight]');
