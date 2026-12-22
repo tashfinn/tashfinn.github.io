@@ -258,8 +258,8 @@ a:hover [data-roll] .roll__b, button:hover [data-roll] .roll__b, .svc__head:hove
 .hero__line--solid { color: var(--ink); margin-top: .04em; }
 .hero__line .ch { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: .02em; }
 .hero__line .ch > span { display: inline-block; will-change: transform; transition: color .5s var(--ease), -webkit-text-stroke-color .5s; }
-.hero__line--outline .ch > span:hover { color: var(--ink); transition-duration: .1s; }
-.hero__line--solid .ch > span:hover { color: transparent; -webkit-text-stroke: 1.5px var(--ink); transition-duration: .1s; }
+.hero__line--outline .ch > span.is-hot, .hero__name:not(.is-precise) .hero__line--outline .ch > span:hover { color: var(--ink); transition-duration: .1s; }
+.hero__line--solid .ch > span.is-hot, .hero__name:not(.is-precise) .hero__line--solid .ch > span:hover { color: transparent; -webkit-text-stroke: 1.5px var(--ink); transition-duration: .1s; }
 
 .hero__portrait {
   position: absolute; z-index: 2; left: 0; right: 0; bottom: 0; margin: 0 auto;

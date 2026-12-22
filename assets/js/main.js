@@ -482,11 +482,8 @@
     });
   }
 
-  // Letters wobble when the pointer passes over them
+  // The orb drifts with the pointer
   if (finePointer) {
-    $$('.hero__line .ch > span').forEach(s => s.addEventListener('mouseenter', () => {
-      gsap.fromTo(s, { skewX: -18, scaleY: .9 }, { skewX: 0, scaleY: 1, duration: 1.3, ease: 'elastic.out(1, .3)', overwrite: 'auto' });
-    }));
     const ox = gsap.quickTo('.hero__orb span', 'x', { duration: 1.6, ease: 'power3' });
     const oy = gsap.quickTo('.hero__orb span', 'y', { duration: 1.6, ease: 'power3' });
     $('.hero').addEventListener('mousemove', e => {
@@ -511,12 +508,54 @@
         .to(colorImg, { opacity: 0, duration: 1.4, ease: 'power2.inOut' }, '+=.9');
     };
     if (finePointer) {
-      portrait.addEventListener('mouseenter', () => gsap.to(spot, { r: Math.max(150, portrait.offsetWidth * .3), duration: .9, ease: 'power3.out', onUpdate: setR }));
-      portrait.addEventListener('mouseleave', () => gsap.to(spot, { r: 0, duration: .7, ease: 'power3.inOut', onUpdate: setR }));
-      portrait.addEventListener('mousemove', e => {
+      // The photo is a rectangle with see-through corners that overlap the big letters.
+      // Read its outline once, so only the visible photo reacts to the pointer, and the
+      // letters beside it react everywhere they can be seen.
+      const hero = $('.hero'), heroName = $('.hero__name'), mono = $('.hero__img--mono');
+      const MW = 240, MH = 298;
+      let mask = null, onPhoto = false, hot = null;
+      const readMask = () => {
+        try {
+          const c = document.createElement('canvas');
+          c.width = MW; c.height = MH;
+          const x = c.getContext('2d', { willReadFrequently: true });
+          x.drawImage(mono, 0, 0, MW, MH);
+          mask = x.getImageData(0, 0, MW, MH).data;
+        } catch (err) { mask = null; }
+      };
+      if (mono.complete && mono.naturalWidth) readMask(); else mono.addEventListener('load', readMask, { once: true });
+      heroName.classList.add('is-precise');
+      portrait.style.pointerEvents = 'none';
+
+      const setPhoto = on => {
+        if (on === onPhoto) return;
+        onPhoto = on;
+        gsap.to(spot, on
+          ? { r: Math.max(150, portrait.offsetWidth * .3), duration: .9, ease: 'power3.out', onUpdate: setR, overwrite: true }
+          : { r: 0, duration: .7, ease: 'power3.inOut', onUpdate: setR, overwrite: true });
+      };
+      const setHot = letter => {
+        if (letter === hot) return;
+        if (hot) hot.classList.remove('is-hot');
+        hot = letter;
+        if (!hot) return;
+        hot.classList.add('is-hot');
+        gsap.fromTo(hot, { skewX: -18, scaleY: .9 }, { skewX: 0, scaleY: 1, duration: 1.3, ease: 'elastic.out(1, .3)', overwrite: 'auto' });
+      };
+      hero.addEventListener('mousemove', e => {
         const r = portrait.getBoundingClientRect();
-        setPos(e.clientX - r.left, e.clientY - r.top);
-      });
+        const u = (e.clientX - r.left) / r.width, v = (e.clientY - r.top) / r.height;
+        const inBox = u >= 0 && u < 1 && v >= 0 && v < 1;
+        const covered = !!e.target.closest('.hero__intro, .hero__social');
+        const solid = inBox && !covered && (!mask || mask[(Math.floor(v * MH) * MW + Math.floor(u * MW)) * 4 + 3] > 60);
+        const box = !solid && e.target.closest('.hero__line .ch');
+        // The photo scales on scroll, so convert to its unscaled size
+        if (solid) setPos(u * portrait.offsetWidth, v * portrait.offsetHeight);
+        if (cursor && (solid || onPhoto)) cursor.classList.toggle('is-link', solid || !!e.target.closest('a, button'));
+        setPhoto(solid);
+        setHot(box ? box.firstElementChild : null);
+      }, { passive: true });
+      hero.addEventListener('mouseleave', () => { setPhoto(false); setHot(null); });
     } else {
       // Touch: tap to bloom into full colour
       let on = false;
