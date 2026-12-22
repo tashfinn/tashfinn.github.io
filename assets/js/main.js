@@ -207,6 +207,24 @@
     });
   }
 
+  // Project cards: the project's own site first (when it has one), then GitHub
+  $$('.work .card[data-id]').forEach(card => {
+    const p = PROJECTS[card.dataset.id];
+    if (!p) return;
+    const row = document.createElement('div');
+    row.className = 'card__links';
+    p.links.filter(([l]) => l !== 'Watch demo').forEach(([l, h], i) => {
+      const a = document.createElement('a');
+      a.href = h; a.target = '_blank'; a.rel = 'noopener';
+      a.className = 'btn btn--card ' + (i ? 'btn--ghost' : 'btn--dark');
+      const text = l.startsWith('Visit') ? 'Visit website' : l;
+      a.setAttribute('aria-label', `${p.title}: ${text}`);
+      a.innerHTML = `<span>${text}</span> <i class="arrow">↗</i>`;
+      row.appendChild(a);
+    });
+    card.appendChild(row);
+  });
+
   // Vertical skills marquee: duplicate each column for a seamless loop
   $$('.vmq__track').forEach(t => { t.innerHTML += t.innerHTML; });
 
@@ -590,7 +608,7 @@
   /* ---------------- Work cards ---------------- */
   function revealCards(cards) {
     cards.forEach((card, i) => {
-      const media = $('.card__media', card), img = $('.card__media img', card), body = $('.card__body', card);
+      const media = $('.card__media', card), img = $('.card__media img', card), body = $$('.card__body, .card__links', card);
       gsap.set(card, { opacity: 1 });
       if (!media) {
         gsap.fromTo(card, { clipPath: 'inset(100% 0% 0% 0% round 22px)', y: 60 }, { clipPath: 'inset(0% 0% 0% 0% round 22px)', y: 0, duration: 1.3, ease: 'expo.inOut', delay: (i % 2) * .1,
@@ -794,7 +812,7 @@
           all.forEach(c => c.classList.toggle('is-hidden', !show(c)));
           const next = all.filter(show);
           g.set(next.map(c => $('.card__media', c)).filter(Boolean), { clipPath: 'inset(0% 0% 0% 0% round 14px)' });
-          g.set(next.map(c => $('.card__body', c)).filter(Boolean), { opacity: 1, y: 0 });
+          g.set(next.flatMap(c => $$('.card__body, .card__links', c)), { opacity: 1, y: 0 });
           g.fromTo(next, { opacity: 0, y: 60, scale: .97 }, { opacity: 1, y: 0, scale: 1, duration: 1, stagger: .07, ease: 'expo.out',
             onComplete: () => { busy = false; } });
           window.ScrollTrigger && window.ScrollTrigger.refresh();

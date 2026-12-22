@@ -761,3 +761,9 @@ a.ver__btn:hover { color: var(--ink); background: var(--bg-2); }
 
 /* Long project names (ShusthoShathi) stay inside the screen on phones */
 @media (max-width: 600px) { .pv__title { font-size: clamp(34px, 11vw, 48px); } }
+
+/* Project cards: website + GitHub buttons in a row under the tags */
+.work .card[data-id] .card__link { height: 100%; }
+.work .card[data-id] .card__body { padding-bottom: 66px; }
+.card__links { position: absolute; left: 20px; right: 20px; bottom: 20px; z-index: 2; display: flex; gap: 8px; }
+.btn--card { height: 38px; padding: 0 15px; font-size: 13px; }
