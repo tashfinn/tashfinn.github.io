@@ -69,6 +69,15 @@
       highlights: ['Code unlocks only after a quiz, an explanation or an output prediction', 'Hints revealed step by step instead of full answers', 'Tracks how independently the student is working', 'Published on the VS Code Marketplace'],
       img: 'assets/img/work/codementor.jpg'
     },
+    shusthoshathi: {
+      title: 'ShusthoShathi AI', kicker: '/Web app', chips: ['Web app', 'Healthcare', 'AI'],
+      lead: 'A bilingual (Bangla and English) web app that helps one caregiver manage a whole family\'s medicines, doctor visits, health profiles and emergency contacts. A working prototype made by a team of five.',
+      meta: [['Role', 'Project manager & prototype developer'], ['Stack', 'React, Node.js, Express, MongoDB, LLMs'], ['Type', 'Team project, prototype']],
+      links: [['Live demo', 'https://shusthoshathi.vercel.app'], ['GitHub', 'https://github.com/tashfinn/shusthoshathi-ai']],
+      highlights: ['Medicine schedules with in-app reminders and one-tap Taken or Missed', 'AI assistant for general health questions that does not diagnose or prescribe', 'Safety checks run before the AI model and send recognised emergencies to 999 and 16263', 'Family profiles, doctor appointments and one-tap emergency calling', 'Full Bangla and English interface, installable on phones as a PWA'],
+      img: 'assets/img/work/shusthoshathi.jpg',
+      gallery: ['assets/img/work/shusthoshathi-ai.jpg', 'assets/img/work/shusthoshathi-mobile.jpg']
+    },
     ewu: {
       title: 'EWU ConnectED', kicker: '/Web app', chips: ['Web app', 'Community'],
       lead: 'A full-stack platform for East West University students and faculty to sign in, post updates, communicate and share academic resources, with secure login and media uploads.',

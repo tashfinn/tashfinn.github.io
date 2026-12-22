@@ -627,7 +627,7 @@ a.ver__btn:hover { color: var(--ink); background: var(--bg-2); }
 
 /* "More on GitHub" card */
 .card__link--more { height: 100%; background: var(--panel); color: var(--on-panel); }
-.card--more { align-self: stretch; min-width: 0; }
+.card--more { grid-column: 1 / -1; align-self: stretch; min-width: 0; }
 .more { height: 100%; min-height: 360px; display: flex; flex-direction: column; justify-content: space-between; gap: 24px; padding: 18px 16px 16px; border-radius: calc(var(--radius) - 8px); position: relative; overflow: hidden; }
 .more__top { display: flex; justify-content: space-between; align-items: center; }
 .more .chip { background: var(--panel-hover); color: var(--on-panel); box-shadow: inset 0 0 0 1px var(--panel-line); }
@@ -758,3 +758,6 @@ a.ver__btn:hover { color: var(--ink); background: var(--bg-2); }
 
 /* About photo: zoomed in so the portrait fills the card (head to chest) */
 .about__avatar img { height: 122%; bottom: -16%; }
+
+/* Long project names (ShusthoShathi) stay inside the screen on phones */
+@media (max-width: 600px) { .pv__title { font-size: clamp(34px, 11vw, 48px); } }
