@@ -96,6 +96,32 @@
 
   @media screen { body { background: #e5e7eb; padding: 8mm 0; } .page { box-shadow: 0 8px 30px rgba(0,0,0,.15); } }
   @media print  { body { padding: 0; } .page { box-shadow: none; } }
+  /* phones: one column instead of the fixed A4 page */
+  @media screen and (max-width: 800px) {
+    body { padding: 0; font-size: 14px; line-height: 1.55; }
+    .page { width: auto; height: auto; overflow: visible; box-shadow: none; }
+    .top-block { left: 0; width: 100%; height: 92px; }
+    header { grid-template-columns: 1fr; row-gap: 18px; padding: 28px 20px 0; }
+    .photo { width: 128px; height: 128px; margin-left: 0; }
+    h1 { font-size: 30px; } .title { font-size: 16px; margin-top: 8px; }
+    .open { font-size: 13px; margin-top: 10px; padding: 4px 10px; }
+    .contact { grid-template-columns: 1fr; row-gap: 8px; margin-top: 14px; font-size: 14px; }
+    .contact svg, footer svg { width: 15px; height: 15px; } .contact span { gap: 8px; }
+    .cols { display: flex; flex-direction: column; padding: 26px 20px 0; }
+    .cols > div { display: contents; }
+    .cols > div:first-child section { order: 2; }
+    .cols > div:first-child section:first-child { order: 0; }
+    .cols > div:last-child section { order: 1; }
+    section, .cols > div:last-child section { margin-bottom: 26px; }
+    h2 { font-size: 15px; margin-bottom: 12px; }
+    .edu b, .job-head h3, .proj-head h3 { font-size: 15px; }
+    .edu .yr, .org, .stack, .more, .skills b, .job-head .yr, .proj-head a, .proj-head h3 small { font-size: 13px; }
+    .job-head, .proj-head { flex-wrap: wrap; gap: 0 12px; }
+    .edu, .skills p { margin-bottom: 10px; } .job, .proj { margin-bottom: 18px; }
+    ul.bul { padding-left: 18px; } ul.bul li, ul.dots li { margin-bottom: 6px; }
+    ul.dots li { padding-left: 16px; } ul.dots li::before { top: 8px; width: 5px; height: 5px; }
+    footer { height: auto; padding: 18px 20px; flex-direction: column; align-items: flex-start; gap: 12px; font-size: 13px; }
+  }
 </style>
 </head>
 <body>
@@ -125,12 +151,12 @@
     <div>
       <section>
         <h2>Summary</h2>
-        <p class="summary">Software engineer and full-stack web developer, and a final-year CSE student at East West University. Builds websites for clients in Bangladesh and Dubai, from WordPress and WooCommerce shops to custom React and Next.js platforms, and has published Chrome and VS Code extensions.</p>
+        <p class="summary">Software engineer and full-stack web developer, and a Computer Science &amp; Engineering graduate of East West University. Builds websites for clients in Bangladesh and Dubai, from WordPress and WooCommerce shops to custom React and Next.js platforms, and has published Chrome and VS Code extensions.</p>
       </section>
 
       <section>
         <h2>Education</h2>
-        <div class="edu"><b>B.Sc. in Computer Science &amp; Engineering</b><span>East West University, Dhaka</span><span class="yr">2022 – 2026</span></div>
+        <div class="edu"><b>B.Sc. in Computer Science &amp; Engineering</b><span>East West University, Dhaka</span><span class="yr">2022 – Dec 2026</span></div>
         <div class="edu"><b>HSC, Science · GPA 5.00</b><span>Government Laboratory High School · <span class="yr" style="display:inline">2021</span></span></div>
         <div class="edu"><b>SSC, Science · GPA 5.00</b><span>Tanjimul Ummah Madrasah · <span class="yr" style="display:inline">2019</span></span></div>
       </section>
@@ -170,7 +196,7 @@
         <h2>Experience</h2>
 
         <div class="job">
-          <div class="job-head"><h3>Freelance Web Developer</h3><span class="yr">2026 – Present</span></div>
+          <div class="job-head"><h3>Freelance Web Developer</h3><span class="yr">Apr 2026 – Present</span></div>
           <div class="org">Self-employed · Remote</div>
           <ul class="bul">
             <li>Built <a class="link" href="https://vaporhub.ae">vaporhub.ae</a>, an online shop for a Dubai-based retailer, on WordPress and WooCommerce with a custom theme.</li>

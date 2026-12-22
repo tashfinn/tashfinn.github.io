@@ -22,10 +22,10 @@
   const PROJECTS = {
     vaporhub: {
       title: 'Vapor Hub', kicker: '/Client project', chips: ['Client', 'Dubai, UAE', 'E-commerce'],
-      lead: 'An online shop for a Dubai-based retail business, built on WordPress and WooCommerce with a custom theme, a full product catalog and card payments.',
+      lead: 'An online shop for a Dubai-based retail business, built on WordPress and WooCommerce with a custom theme, a full product catalog, WhatsApp ordering and cash or card on delivery.',
       meta: [['Role', 'Design & development'], ['Stack', 'WordPress, WooCommerce, PHP'], ['Type', 'Online store']],
       links: [['Visit vaporhub.ae', 'https://vaporhub.ae'], ['GitHub', 'https://github.com/tashfinn/VaporHub']],
-      highlights: ['Custom WordPress theme designed around the brand', 'WooCommerce catalog with categories, flavour variations and a slide-out cart', 'Mobile-first checkout with card payments', 'Store settings the owner can manage from the WordPress admin'],
+      highlights: ['Custom WordPress theme designed around the brand', 'WooCommerce catalog with categories, flavour variations and a slide-out cart', 'Mobile-friendly checkout with cash or card on delivery', 'Store settings the owner can manage from the WordPress admin'],
       img: 'assets/img/work/vaporhub.jpg',
       gallery: ['assets/img/work/vaporhub-product.jpg', 'assets/img/work/vaporhub-mobile.jpg']
     },
