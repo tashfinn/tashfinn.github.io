@@ -15,7 +15,7 @@
          -webkit-print-color-adjust: exact; print-color-adjust: exact; }
   a { color: var(--accent); text-decoration: none; } a:hover { text-decoration: underline; }
   .b, b, h3 { font-weight: 700; }
-  .page { width: 210mm; height: 297mm; margin: 0 auto; padding: 11mm 16mm; background: #fff;
+  .page { width: 210mm; min-height: 297mm; margin: 0 auto; padding: 11mm 16mm; background: #fff;
           display: flex; flex-direction: column; justify-content: space-between; }
   header { display: flex; align-items: center; gap: 6.5mm; }
   .photo { width: 30mm; height: 30mm; border-radius: 50%; border: 1.2pt solid var(--accent); flex: none; object-fit: cover; }
@@ -35,7 +35,7 @@
   /* phones: natural height instead of the fixed A4 page */
   @media screen and (max-width: 800px) {
     body { padding: 0; font-size: 16px; line-height: 1.5; background: #fff; }
-    .page { width: auto; height: auto; padding: 28px 20px; box-shadow: none; gap: 24px; }
+    .page { width: auto; min-height: 0; padding: 28px 20px; box-shadow: none; gap: 24px; }
     header { flex-direction: column; align-items: flex-start; gap: 16px; }
     .photo { width: 120px; height: 120px; } h1 { font-size: 32px; } .title { font-size: 18px; margin: 4px 0 8px; }
     .contact span { display: block; } .contact span:not(:last-child)::after { content: none; }
@@ -62,7 +62,7 @@
 </section>
 <section>
 <h2>Experience</h2>
-<article><div class="row"><h3>Freelance Web Developer <small>· Self-employed, Remote</small></h3><span>Apr 2026 – Present</span></div><ul><li>Built <a class="b" href="https://vaporhub.ae">vaporhub.ae</a>, a WooCommerce shop for a retailer in Dubai, with a custom WordPress theme.</li><li>Designed and launched <a class="b" href="https://tonmoyphotography.com">tonmoyphotography.com</a> for a photographer, in Next.js and MongoDB. Photos are uploaded, reordered and featured from an admin panel.</li><li>Built <a class="b" href="https://www.lumiereog.com/">Lumiere</a>, a client's online store. The storefront and checkout are in Next.js, and the admin dashboard uses Express and MongoDB.</li><li>Built <a class="b" href="https://aarostore.vercel.app">AARO</a>, another client store, in React, TypeScript, FastAPI and MongoDB. It takes coupons, checks prices on the server and syncs products from the supplier automatically.</li></ul></article>
+<article><div class="row"><h3>Freelance Web Developer <small>· Self-employed, Remote</small></h3><span>Apr 2026 – Present</span></div><ul><li>Built <a class="b" href="https://vaporhub.ae">vaporhub.ae</a>, a WooCommerce shop for a retailer in Dubai, with a custom WordPress theme.</li><li>Designed and launched <a class="b" href="https://tonmoyphotography.com">tonmoyphotography.com</a> for a photographer, in Next.js and MongoDB. Photos are uploaded, reordered and featured from an admin panel.</li><li>Built Lumiere (<a class="b" href="https://www.lumiereog.com/">lumiereog.com</a>), a client's online store. The storefront and checkout are in Next.js, and the admin dashboard uses Express and MongoDB.</li><li>Built AARO (<a class="b" href="https://aaro-store.vercel.app/">aaro-store.vercel.app</a>), another client store, in React, TypeScript, FastAPI and MongoDB. It takes coupons, checks prices on the server and syncs products from the supplier automatically.</li></ul></article>
 <article><div class="row"><h3>E-Learning Coordinator <small>· Utsho Academic &amp; Exam Care, Narayanganj</small></h3><span>Oct 2025 – Apr 2026</span></div><ul><li>Ran the coaching centre's e-learning platform and online exams, and handled the setup and hosting.</li></ul></article>
 
 </section>
